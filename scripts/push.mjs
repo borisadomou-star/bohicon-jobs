@@ -20,11 +20,17 @@ const AMORCAGE = !etat.exists;   // premier passage : on marque l'existant sans 
 const derniere = etat.exists && etat.data().derniere ? etat.data().derniere : Timestamp.fromMillis(MAINTENANT);
 let envoyes = 0;
 
-// ---------- E-mails (Gmail) : facultatif, actif seulement si les deux secrets existent ----------
+// ---------- E-mails : facultatif ----------
+// 1) Serveur de messagerie du domaine (LWS, par exemple) si SMTP_HOST, SMTP_USER et SMTP_PASS existent ; 2) sinon Gmail.
 const MOT_DE_PASSE = String(process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, "");
-const transport = process.env.GMAIL_USER && MOT_DE_PASSE
-  ? nodemailer.createTransport({ service: "gmail", auth: { user: process.env.GMAIL_USER, pass: MOT_DE_PASSE } })
-  : null;
+const SMTP_HOTE = String(process.env.SMTP_HOST || "").trim();
+const SMTP_PORT = Number(process.env.SMTP_PORT || 465);
+const transport = SMTP_HOTE && process.env.SMTP_USER && process.env.SMTP_PASS
+  ? nodemailer.createTransport({ host: SMTP_HOTE, port: SMTP_PORT, secure: SMTP_PORT === 465, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } })
+  : (process.env.GMAIL_USER && MOT_DE_PASSE
+    ? nodemailer.createTransport({ service: "gmail", auth: { user: process.env.GMAIL_USER, pass: MOT_DE_PASSE } })
+    : null);
+const EXPEDITEUR = process.env.MAIL_FROM || (SMTP_HOTE ? process.env.SMTP_USER : process.env.GMAIL_USER);
 const AUJOURDHUI = new Date().toISOString().slice(0, 10);
 const jourCourriels = etat.exists && etat.data().jourMails === AUJOURDHUI ? Number(etat.data().mailsJour || 0) : 0;
 const PLAFOND_RUN = 80;      // e-mails maximum par passage
@@ -111,7 +117,7 @@ async function courriel(uids, sujet, corps, lien, extras = {}){
     const donnees = { site: SITE, prenom: u.prenom, titre: extras.titre || sujet, intro: corps, lignes: extras.lignes, boutonTexte: extras.bouton, lien: lien || SITE, preheader: extras.preheader, blocs: extras.blocs, pourquoi };
     try {
       await transport.sendMail({
-        from: '"Bohicon Jobs" <' + (process.env.MAIL_FROM || process.env.GMAIL_USER) + ">",
+        from: '"Bohicon Jobs" <' + EXPEDITEUR + ">",
         replyTo: process.env.MAIL_REPLY || MAIL_ASSISTANCE,
         to: u.email,
         subject: extras.sujetMail || (sujet + " · Bohicon Jobs"),
