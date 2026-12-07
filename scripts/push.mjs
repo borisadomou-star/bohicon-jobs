@@ -495,6 +495,53 @@ for (const d of postulations.docs){
     }
     await d.ref.update({ notifieMs: dernier });
   }
+  // ---------- Vérifications d'entreprises : e-mails à chaque étape, rappels, suppression des pièces ----------
+  let idsAdmins = null;
+  const adminIds = async () => { if (!idsAdmins) idsAdmins = (await db.collection("admins").get()).docs.map(x => x.id); return idsAdmins; };
+  const verifs = await db.collection("verifications").where("maj", ">", fenetre).get();
+  for (const d of verifs.docs){
+    const v = d.data();
+    if (v.statut === "brouillon" || v.notifStatut === v.statut) continue;
+    const entreprise = v.uid || d.id;
+    const nom = v.entrepriseNom || "ton entreprise";
+    const base = [["Entreprise", nom]];
+    if (v.statut === "soumise"){
+      await notifier([entreprise], "Dossier de vérification reçu", "Nous avons bien reçu le dossier de vérification de « " + nom + " ». Notre équipe l'examine sous 48 h ouvrées et tu es prévenu(e) à chaque étape.", SITE,
+        { ...TP, titre: "Dossier de vérification reçu", bouton: "Suivre mon dossier", lignes: base.concat([["Délai habituel", "48 h ouvrées"], ["Tes documents", "Lus uniquement par notre équipe, supprimés 30 jours après la décision"]]) });
+      await notifier(await adminIds(), "Nouveau dossier de vérification", nom + (v.ville ? " (" + v.ville + ")" : "") + " vient de soumettre son dossier de vérification.", SITE + "admin.html",
+        { ...TP, titre: "Nouveau dossier à examiner", bouton: "Ouvrir l'administration", lignes: base.concat([["Forme juridique", v.formeJuridique || "—"], ["Ville", v.ville || "—"], ["Représentant", v.repNom || "—"]]) });
+    } else if (v.statut === "en_examen"){
+      await notifier([entreprise], "Ton dossier est en cours d'examen", "Un membre de notre équipe examine maintenant le dossier de « " + nom + " ». Tu seras prévenu(e) dès la décision.", SITE,
+        { ...TP, titre: "Dossier en cours d'examen", bouton: "Suivre mon dossier", lignes: base });
+    } else if (v.statut === "complements"){
+      await notifier([entreprise], "Compléments demandés pour ta vérification", "Pour finaliser la vérification de « " + nom + " », notre équipe a besoin de : " + court(v.complements, 300) + ". Complète ton dossier puis renvoie-le.", SITE,
+        { ...TP, titre: "Compléments demandés", bouton: "Compléter mon dossier", lignes: base.concat([["À fournir", court(v.complements, 300)]]) });
+    } else if (v.statut === "verifiee"){
+      await notifier([entreprise], "Ton entreprise est vérifiée", "Félicitations ! « " + nom + " » est désormais une entreprise vérifiée. Le badge s'affiche sur toutes tes missions, offres d'emploi et prestations.", SITE,
+        { ...TP, titre: "Entreprise vérifiée", bouton: "Ouvrir mon espace entreprise", lignes: base.concat([["Badge", "Entreprise vérifiée"], ["Tes documents", "Supprimés automatiquement sous 30 jours"]]) });
+    } else if (v.statut === "refusee"){
+      await notifier([entreprise], "Ton dossier de vérification n'a pas été validé", "Le dossier de « " + nom + " » n'a pas pu être validé pour le moment. Tu peux le corriger et le soumettre à nouveau depuis ton espace entreprise.", SITE,
+        { ...TP, titre: "Dossier non validé", bouton: "Corriger mon dossier", lignes: base.concat([["Motif", v.motifRefus || "Non précisé"]]) });
+    } else if (v.statut === "revoquee"){
+      await notifier([entreprise], "Le badge de ton entreprise a été retiré", "Le badge « Entreprise vérifiée » de « " + nom + " » a été retiré. Tu peux déposer un nouveau dossier depuis ton espace entreprise.", SITE,
+        { ...TP, titre: "Badge retiré", bouton: "Déposer un nouveau dossier", lignes: base.concat([["Motif", v.motifRefus || "Non précisé"]]) });
+    }
+    await d.ref.update({ notifStatut: v.statut });
+  }
+  // Rappel quotidien aux administrateurs : dossiers en attente depuis plus de 48 h
+  const enAttente = await db.collection("verifications").where("statut", "==", "soumise").get();
+  const retards = enAttente.docs.filter(x => { const v = x.data(); const t = Number(v.soumisLe) || 0; return t && MAINTENANT - t > 48 * 3600 * 1000 && MAINTENANT - Number(v.rappelLe || 0) > 24 * 3600 * 1000; });
+  if (retards.length){
+    await notifier(await adminIds(), retards.length + " dossier" + (retards.length > 1 ? "s" : "") + " de vérification en attente", "Ces dossiers attendent depuis plus de 48 h : " + retards.map(x => x.data().entrepriseNom || "entreprise").join(", ") + ".", SITE + "admin.html",
+      { ...TP, titre: "Dossiers en attente de traitement", bouton: "Ouvrir l'administration", lignes: retards.slice(0, 8).map(x => [x.data().entrepriseNom || "Entreprise", (x.data().ville || "—")]) });
+    for (const x of retards) await x.ref.update({ rappelLe: MAINTENANT });
+  }
+  // Suppression des pièces justificatives 30 jours après la décision
+  const aPurger = await db.collection("verifications").where("purgeApres", "<=", MAINTENANT).get();
+  for (const x of aPurger.docs){
+    for (const t of ["rccm", "ifu", "identite", "local"]){ try { await db.collection("verifDocs").doc(x.id + "_" + t).delete(); } catch (e) { /* déjà supprimée */ } }
+    await x.ref.update({ purgeApres: null, piecesSupprimeesLe: MAINTENANT });
+  }
   await curseurRef.set({ ms: MAINTENANT });
 }
 

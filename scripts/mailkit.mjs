@@ -81,7 +81,7 @@ export function courrielHtml({ site, prenom, titre, intro, lignes, boutonTexte, 
     + '<tr><td style="padding:26px 30px 8px"><div style="border-top:1px solid ' + C.trait + ';height:1px;font-size:0;line-height:0">&nbsp;</div></td></tr>'
     + '<tr><td style="padding:6px 30px 28px;font-family:' + POLICE + ';font-size:12px;line-height:1.7;color:' + C.gris + '">'
     + '<div style="margin-bottom:8px;font-size:13px;color:' + C.encre + '"><strong>Bohicon Jobs</strong> · Bohicon, Abomey, Covè, Zogbodomey et Djidja (Bénin)</div>'
-    + '<div style="margin-bottom:10px"><a href="' + esc(site) + '" style="color:' + C.vert + ';text-decoration:none;font-weight:600">Ouvrir l\'application</a> &nbsp;·&nbsp; <a href="' + esc(site) + 'confidentialite.html" style="color:' + C.vert + ';text-decoration:none;font-weight:600">Confidentialité et conditions</a></div>'
+    + '<div style="margin-bottom:10px"><a href="' + esc(site) + '" style="color:' + C.vert + ';text-decoration:none;font-weight:600">Ouvrir l\'application</a> &nbsp;·&nbsp; <a href="' + esc(site) + 'aide.html" style="color:' + C.vert + ';text-decoration:none;font-weight:600">Centre d\'aide</a> &nbsp;·&nbsp; <a href="' + esc(site) + 'confidentialite.html" style="color:' + C.vert + ';text-decoration:none;font-weight:600">Confidentialité et conditions</a></div>'
     + "<div>" + esc(pourquoi || "Tu reçois ce message parce que tu as un compte sur Bohicon Jobs.") + "</div>"
     + "<div style=\"margin-top:8px\">Une question ? Écris à <a href=\"mailto:" + MAIL_ASSISTANCE + "\" style=\"color:" + C.vert + ";font-weight:600\">" + MAIL_ASSISTANCE + "</a> ou réponds simplement à cet e-mail. Partenariats et publicité : <a href=\"mailto:" + MAIL_CONTACT + "\" style=\"color:" + C.vert + ";font-weight:600\">" + MAIL_CONTACT + "</a>. Gratuit et sans commission : les paiements se font directement entre utilisateurs.</div>"
     + "</td></tr></table>"
@@ -94,7 +94,7 @@ export function courrielTexte({ site, prenom, titre, intro, lignes, boutonTexte,
     + ((lignes || []).length ? "\n\n" + lignes.map(([k, v]) => "- " + k + " : " + v).join("\n") : "")
     + (extra ? "\n\n" + extra : "")
     + "\n\n" + (boutonTexte ? boutonTexte + " : " : "") + (lien || site)
-    + "\n\n--\nBohicon Jobs · Bohicon, Bénin\n" + (pourquoi || "Tu reçois ce message parce que tu as un compte sur Bohicon Jobs.") + "\nUne question ? " + MAIL_ASSISTANCE + " · Contact : " + MAIL_CONTACT + "\nConfidentialité : " + site + "confidentialite.html";
+    + "\n\n--\nBohicon Jobs · Bohicon, Bénin\n" + (pourquoi || "Tu reçois ce message parce que tu as un compte sur Bohicon Jobs.") + "\nUne question ? " + MAIL_ASSISTANCE + " · Contact : " + MAIL_CONTACT + "\nCentre d'aide : " + site + "aide.html\nConfidentialité : " + site + "confidentialite.html";
 }
 
 // ---------- e-mail de bienvenue : toutes les informations et fonctionnalités ----------
@@ -149,6 +149,7 @@ export function blocsBienvenue(site){
       ["Prudence", "Ne verse jamais d'argent d'avance à quelqu'un que tu ne connais pas, et précise le prix et le délai avant de commencer."]], true)
     + titreSection("Besoin d'aide ?")
     + tableauLignes([
+      ["Centre d'aide", "Les réponses aux questions fréquentes, dans l'application et sur le site (aide.html)."],
       ["Assistance", MAIL_ASSISTANCE],
       ["Contact et partenariats", MAIL_CONTACT],
       ["Dans l'application", "Mon espace, puis « Donner mon avis »."]], true);
