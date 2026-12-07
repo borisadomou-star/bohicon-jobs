@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b6b3a">
-<meta name="build" content="20261128-0508">
-<meta name="build-notes" content="Nouvelle adresse bohiconjobs.online et contacts de la plateforme.">
+<meta name="build" content="20261205-1931">
+<meta name="build-notes" content="Vérification des entreprises en dossier complet, badge sur les prestations et centre d'aide.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1342,6 +1342,52 @@
   .ps-devis-carte small{display:block;font-size:.66rem;letter-spacing:.12em;opacity:.85}
   .ps-devis-carte b{display:block;margin:2px 0 8px;font-size:1.05rem}
   .ps-devis-carte .mini{width:auto;margin:0;background:#fff;color:var(--vert);box-shadow:none}
+
+  /* ===== Vérification de l'entreprise ===== */
+  .vf-statut{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px;padding:16px;border:1px solid #e4ede7;border-radius:20px;background:#fff;box-shadow:0 14px 28px -22px rgba(8,69,42,.5)}
+  .vf-statut-ico{flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:#eef3f0;color:#0b6b3a}
+  .vf-statut-ico svg{width:24px;height:24px}
+  .vf-statut-txt b{display:block;font-size:1rem}
+  .vf-statut-txt span{display:block;margin-top:2px;font-size:.84rem;line-height:1.5;color:var(--gris)}
+  .vf-statut.vf-verifiee{border-color:#bfe3cf;background:linear-gradient(135deg,#f3fbf6,#e8f6ee)}
+  .vf-statut.vf-verifiee .vf-statut-ico{background:linear-gradient(135deg,var(--vert),var(--vert2));color:#fff}
+  .vf-statut.vf-complements{border-color:#f1d98a;background:#fff9e8}
+  .vf-statut.vf-complements .vf-statut-ico{background:#fff0c2;color:#9a6b00}
+  .vf-statut.vf-refusee,.vf-statut.vf-revoquee{border-color:#f5cfcc;background:#fff5f4}
+  .vf-statut.vf-refusee .vf-statut-ico,.vf-statut.vf-revoquee .vf-statut-ico{background:#fde0dd;color:#a12a20}
+  .vf-frise{display:flex;gap:8px;margin:0 0 14px}
+  .vf-etape{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:14px;background:#f1f5f3;font-size:.72rem;text-align:center;color:var(--gris)}
+  .vf-etape i{width:24px;height:24px;border-radius:50%;background:#dfe7e2;font-style:normal;font-weight:700;line-height:24px;color:#6b7c72}
+  .vf-etape.fait{background:#e7f5ed;color:#0d5a33}
+  .vf-etape.fait i{background:var(--vert);color:#fff}
+  .vf-intro{display:flex;flex-direction:column;gap:3px;margin-bottom:14px;padding:12px 14px;border-radius:16px;background:#eef8f2;font-size:.82rem;line-height:1.5;color:#0d5a33}
+  .vf-barre{height:8px;margin-bottom:8px;overflow:hidden;border-radius:999px;background:#e4ede7}
+  .vf-barre i{display:block;width:0;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--vert2),#f2c230);transition:width .3s}
+  .vf-pct{margin-bottom:6px;font-size:.85rem;font-weight:700;color:var(--vert)}
+  .vf-manque{margin:0 0 12px;padding-left:18px;font-size:.8rem;color:#a12a20}
+  .vf-manque:empty{display:none}
+  .vf-indice{display:block;margin-top:4px;font-size:.74rem;color:var(--gris)}
+  .vf-indice.ok{color:#12995a}
+  .vf-pieces{display:grid;gap:10px}
+  .vf-piece{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #e4ede7;border-radius:16px;background:#fff}
+  .vf-piece.ok{border-color:#bfe3cf;background:#f6fbf8}
+  .vf-miniature{flex:none;display:flex;align-items:center;justify-content:center;width:54px;height:54px;overflow:hidden;border-radius:12px;background:#eef3f0;font-size:1.3rem;font-weight:700;color:#12995a}
+  .vf-miniature img{width:100%;height:100%;object-fit:cover}
+  .vf-piece-txt{flex:1;min-width:0}
+  .vf-piece-txt b{display:block;font-size:.84rem}
+  .vf-piece-txt small{color:var(--gris)}
+  .vf-piece-act{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+  .vf-piece-act .mini{width:auto;margin:0}
+  .vf-piece-act .lien{width:auto;margin:0;padding:2px 4px;font-size:.76rem}
+  .vf-actions{display:grid;gap:8px;margin-top:12px}
+  .vf-resume{display:grid;gap:6px;margin-bottom:12px}
+  .vf-resume-ligne{display:flex;flex-direction:column;padding:9px 12px;border-radius:12px;background:#f5faf7}
+  .vf-resume-ligne small{font-size:.7rem;color:var(--gris)}
+  .vf-resume-ligne b{font-size:.88rem;font-weight:600;word-break:break-word}
+  .vf-liste{margin:0 0 12px;padding-left:18px;font-size:.86rem;line-height:1.6;color:#33463b}
+  .ps-verif{display:inline-flex;flex:none;width:16px;height:16px;color:#12995a}
+  .ps-verif svg{width:100%;height:100%}
+  .ps-verif-txt{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font-size:.74rem;font-weight:700;color:#12995a}
 </style>
 </head>
 <body>
@@ -1529,7 +1575,7 @@
       <button id="btn-vers-connexion" class="lien" type="button">J'ai déjà un compte</button>
     </div>
 
-    <p class="acces-pied">En continuant, tu acceptes les <a href="confidentialite.html" target="_blank" rel="noopener">conditions d'utilisation</a>.<br>Besoin d'aide ? <a href="mailto:assistance@bohiconjobs.online">assistance@bohiconjobs.online</a></p>
+    <p class="acces-pied">En continuant, tu acceptes les <a href="confidentialite.html" target="_blank" rel="noopener">conditions d'utilisation</a>.<br>Besoin d'aide ? <a href="aide.html" target="_blank" rel="noopener">Centre d'aide</a> · <a href="mailto:assistance@bohiconjobs.online">assistance@bohiconjobs.online</a></p>
   </section>
 </div>
 
@@ -1727,6 +1773,7 @@
             <button id="aide-avis" class="lien-menu" type="button" style="width:100%;font-family:inherit;font-size:1rem">💬 Donner mon avis sur le site</button>
             <button id="aide-installer" class="lien-menu" type="button" style="width:100%;font-family:inherit;font-size:1rem">📲 Installer l'application</button>
             <a id="aide-inviter" class="lien-menu" href="#" target="_blank" rel="noopener">📲 Inviter un ami sur WhatsApp</a>
+            <a class="lien-menu" href="aide.html" target="_blank" rel="noopener">❓ Centre d'aide (questions fréquentes)</a>
             <a class="lien-menu" href="mailto:assistance@bohiconjobs.online">✉️ Contacter l'assistance</a>
             <a class="lien-menu" href="confidentialite.html">📄 Confidentialité et conditions d'utilisation</a>
             <a id="aide-admin" class="lien-menu cache" href="admin.html">⚙️ Administration</a>
@@ -3234,7 +3281,8 @@
 
   // Données de la plateforme : lues seulement par un utilisateur connecté
   const RECRUT = {};
-  const PRESTA = {};   // fonctions du module Prestations (facultatives)   // fonctions du module de recrutement (facultatives : le site fonctionne sans)
+  const PRESTA = {};   // fonctions du module Prestations (facultatives)
+  const VERIF = {};    // fonctions du module de vérification des entreprises (facultatives)   // fonctions du module de recrutement (facultatives : le site fonctionne sans)
   const demarragesPublics = [];
   let arretsPublics = [];
   function demarrerDonneesPubliques(){
@@ -3266,8 +3314,8 @@
     if (u) noterActivite();
     user = u;
     profil = null;
-    if (u){ demarrerDonneesPubliques(); if (RECRUT.demarrer) RECRUT.demarrer(); if (PRESTA.demarrer) PRESTA.demarrer(); }
-    else { arreterDonneesPubliques(); missions = []; if (RECRUT.arreter) RECRUT.arreter(); if (PRESTA.arreter) PRESTA.arreter(); }
+    if (u){ demarrerDonneesPubliques(); if (RECRUT.demarrer) RECRUT.demarrer(); if (PRESTA.demarrer) PRESTA.demarrer(); if (VERIF.demarrer) VERIF.demarrer(); }
+    else { arreterDonneesPubliques(); missions = []; if (RECRUT.arreter) RECRUT.arreter(); if (PRESTA.arreter) PRESTA.arreter(); if (VERIF.arreter) VERIF.arreter(); }
     if (u && !enInscription){
       try {
         const s = await getDoc(doc(db, "users", u.uid));
@@ -4687,10 +4735,10 @@
 
     // ----- espace de travail : navigation latérale (ordinateur) ou horizontale (téléphone) -----
     const kn = PRESTA.kpi ? PRESTA.kpi() : { devisAttente: 0, cmdATraiter: 0, messages: 0 };
-    const ICONES_WS = { dash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>', modeles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>', recrut: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5c2 .6 3.5 2.2 3.5 5"/></svg>', presta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg>', messages: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>', profil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16"/><path d="M14 10h5a1 1 0 0 1 1 1v10"/><path d="M8 8h2M8 12h2M8 16h2"/><path d="M3 21h18"/></svg>' };
+    const ICONES_WS = { dash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>', modeles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>', recrut: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5c2 .6 3.5 2.2 3.5 5"/></svg>', presta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg>', verif: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.1-7 9.5-4-1.4-7-5.1-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>', messages: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>', profil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16"/><path d="M14 10h5a1 1 0 0 1 1 1v10"/><path d="M8 8h2M8 12h2M8 16h2"/><path d="M3 21h18"/></svg>' };
     const ws = el("div", "ws");
     const nav = el("nav", "ws-nav");
-    [["dash", "Tableau de bord", 0], ["modeles", "Modèles", 0], ["recrut", "Mes recrutements", 0], ["presta", "Prestations", kn.devisAttente + kn.cmdATraiter], ["messages", "Messages", kn.messages], ["profil", "Ma fiche", 0]].forEach(([k, t, n]) => {
+    [["dash", "Tableau de bord", 0], ["modeles", "Modèles", 0], ["recrut", "Mes recrutements", 0], ["presta", "Prestations", kn.devisAttente + kn.cmdATraiter], ["messages", "Messages", kn.messages], ["verif", "Vérification", (VERIF.besoinAction && VERIF.besoinAction()) ? 1 : 0], ["profil", "Ma fiche", 0]].forEach(([k, t, n]) => {
       const b = el("button", "ws-item" + (proOnglet === k ? " on" : ""));
       b.type = "button";
       const ic = el("span", "ws-ico"); ic.innerHTML = ICONES_WS[k];
@@ -4719,6 +4767,11 @@
       else z.appendChild(el("div", "vide", "Cette fonction est momentanément indisponible."));
       return;
     }
+    if (proOnglet === "verif"){
+      if (VERIF.rendrePro) VERIF.rendrePro(z, ent);
+      else z.appendChild(el("div", "vide", "Cette fonction est momentanément indisponible."));
+      return;
+    }
     if (proOnglet === "profil"){
       proSaisie = true;
       z.appendChild(formEntreprise(ent));
@@ -4741,12 +4794,12 @@
 
     // ----- tableau de bord : espace de travail -----
     if (!verifiee){
-      z.appendChild(el("div", "info attente", "Ton entreprise n'est pas encore vérifiée. Le badge « Entreprise vérifiée » rassure les utilisateurs et met tes annonces en valeur."));
-      z.appendChild(bouton("Demander la vérification", "sec mini", async () => {
-        $("btn-retour").click();
-        $("retour-type").value = "autre";
-        $("retour-message").value = "Demande de vérification de mon entreprise : " + ent.nom + (ent.secteur ? " (" + ent.secteur + ")" : "") + ".";
-      }));
+      const sv = VERIF.statut ? VERIF.statut() : "aucune";
+      const txt = { aucune: "Ton entreprise n'est pas encore vérifiée. Le badge « Entreprise vérifiée » rassure les clients et les candidats.", brouillon: "Ton dossier de vérification est en préparation.",
+        soumise: "Ton dossier de vérification est reçu : examen sous 48 h ouvrées.", en_examen: "Ton dossier est en cours d'examen par notre équipe.",
+        complements: "Des compléments sont demandés pour finaliser ta vérification.", refusee: "Ton dossier a été refusé : tu peux le corriger et le renvoyer.", revoquee: "Le badge a été retiré : tu peux déposer un nouveau dossier." }[sv] || "";
+      z.appendChild(el("div", "info" + (["complements", "refusee", "revoquee"].indexOf(sv) >= 0 ? " attente" : ""), txt));
+      z.appendChild(bouton(sv === "aucune" ? "Faire vérifier mon entreprise" : "Voir mon dossier", "sec mini", async () => { proOnglet = "verif"; rendrePro(); }));
     }
     const kP = PRESTA.kpi ? PRESTA.kpi() : { devisAttente: 0, cmdATraiter: 0, revenus: 0, messages: 0 };
     const kR = RECRUT.kpi ? RECRUT.kpi() : { ouvertes: 0, atraiter: 0 };
@@ -6509,6 +6562,7 @@
       const qui = el("div", "ps-qui");
       qui.appendChild(avatarNode(p.entrepriseNom || p.prestataireNom || "?", p.entrepriseNom ? logoDe(p.uid) : photoDe(p.uid), "avatar avatar-mini", ""));
       qui.appendChild(el("span", "", p.entrepriseNom || p.prestataireNom || "Prestataire"));
+      if (p.entrepriseNom && entreprisesVerifiees.has(p.uid)){ const vb = el("i", "ps-verif"); vb.title = "Entreprise vérifiée"; vb.innerHTML = SVG_VERIF; qui.appendChild(vb); }
       if (p.nbAvis) qui.appendChild(el("small", "ps-note", "★ " + p.noteMoy + " (" + p.nbAvis + ")"));
       bas.append(qui, el("b", "ps-prix", prixTexte(p)));
       corps.appendChild(bas);
@@ -6604,6 +6658,7 @@
       prest.appendChild(avatarNode(p.entrepriseNom || p.prestataireNom || "?", p.entrepriseNom ? logoDe(p.uid) : photoDe(p.uid), "avatar", ""));
       const tx = el("div", "ps-prest-txt");
       tx.append(el("b", "", p.entrepriseNom || p.prestataireNom || "Prestataire"), el("small", "", TYPES_PROFIL[p.typeProfil] || "Prestataire"));
+      if (p.entrepriseNom && entreprisesVerifiees.has(p.uid)){ const vt = el("span", "ps-verif-txt"); const vi = el("i", "ps-verif"); vi.innerHTML = SVG_VERIF; vt.append(vi, document.createTextNode("Entreprise vérifiée")); tx.appendChild(vt); }
       prest.appendChild(tx);
       prest.appendChild(bouton("Voir le profil", "sec mini", async () => { pv.sous = { type: "profil", uid: p.uid }; rerendre(); }));
       z.appendChild(prest);
@@ -7601,6 +7656,359 @@
     PRESTA.pret = true;
   } catch (e) {
     console.error("Module Prestations indisponible :", e);
+  }
+
+  // ==================== VÉRIFICATION DE L'ENTREPRISE (côté entreprise) ====================
+  // Module isolé : s'il échoue, le reste du site continue de fonctionner normalement.
+  try {
+  // ---------- Vérification des entreprises : règles communes ----------
+  const FORMES_JUR = ["Entreprise individuelle", "SARL", "SA", "SAS", "Association / ONG", "Coopérative", "Autre"];
+  const EFFECTIFS = ["1 à 5", "6 à 20", "21 à 50", "Plus de 50"];
+  const PIECES_VERIF = [["rccm", "Extrait du registre du commerce (RCCM)"], ["ifu", "Attestation d'identifiant fiscal (IFU)"], ["identite", "Pièce d'identité du représentant"], ["local", "Photo du local ou de l'enseigne"]];
+  const STATUTS_VERIF = { brouillon: "Brouillon", soumise: "Soumise", en_examen: "En examen", complements: "Compléments demandés", verifiee: "Vérifiée", refusee: "Refusée", revoquee: "Badge retiré" };
+  const DOMAINES_GRATUITS = ["gmail.com", "yahoo.fr", "yahoo.com", "hotmail.com", "hotmail.fr", "outlook.com", "outlook.fr", "live.com", "live.fr", "icloud.com", "aol.com", "gmx.com", "gmx.fr", "proton.me", "protonmail.com", "mail.com", "yandex.com"];
+  const normIfu = s => String(s || "").replace(/\D/g, "");
+  const ifuValide = s => /^\d{13}$/.test(normIfu(s));
+  const normRccm = s => String(s || "").toUpperCase().replace(/\s+/g, "");
+  const rccmValide = s => /^RB\/[A-Z]{3,4}\/\d{2}[A-Z]\d{2,6}$/.test(normRccm(s));
+  function telValide(s){
+    let d = String(s || "").replace(/\D/g, "");
+    if (d.indexOf("00229") === 0) d = d.slice(5); else if (d.indexOf("229") === 0 && d.length > 10) d = d.slice(3);
+    return /^(01)?\d{8}$/.test(d);
+  }
+  const emailValide = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s || "").trim());
+  const emailPro = s => emailValide(s) && DOMAINES_GRATUITS.indexOf(String(s).trim().toLowerCase().split("@")[1]) < 0;
+  const urlValide = s => /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(String(s || "").trim());
+  const DELAI_VERIF_H = 48;
+
+  // Éléments indispensables pour pouvoir soumettre le dossier
+  function completudeVerif(v){
+    const docs = (v && v.docs) || {};
+    const t = x => String(x || "").trim();
+    const liste = [
+      { id: "nom", lib: "Nom de l'entreprise", ok: t(v.entrepriseNom).length >= 2 },
+      { id: "forme", lib: "Forme juridique", ok: !!t(v.formeJuridique) },
+      { id: "ident", lib: "IFU ou numéro RCCM", ok: !!(t(v.ifu) || t(v.rccm)) },
+      { id: "tel", lib: "Téléphone valide", ok: telValide(v.tel) },
+      { id: "adresse", lib: "Adresse du siège", ok: t(v.adresse).length >= 8 && !!t(v.ville) },
+      { id: "rep", lib: "Nom et fonction du représentant", ok: t(v.repNom).length >= 3 && t(v.repFonction).length >= 2 },
+      { id: "p_id", lib: "Pièce d'identité du représentant", ok: !!docs.identite },
+      { id: "p_ent", lib: "Extrait RCCM ou attestation IFU", ok: !!(docs.rccm || docs.ifu) },
+      { id: "decl", lib: "Déclaration sur l'honneur", ok: v.declaration === true }
+    ];
+    const faits = liste.filter(x => x.ok).length;
+    return { liste, pct: Math.round(faits / liste.length * 100), complet: faits === liste.length, manquants: liste.filter(x => !x.ok).map(x => x.lib) };
+  }
+
+  // Indice de confiance (sur 100) calculé automatiquement : aide à la décision, jamais une décision
+  function evaluerDossier(v, ctx){
+    ctx = ctx || {};
+    const docs = v.docs || {};
+    const t = x => String(x || "").trim();
+    const criteres = [
+      { id: "ifu", lib: "IFU au bon format (13 chiffres)", ok: ifuValide(v.ifu), poids: 15 },
+      { id: "rccm", lib: "RCCM au format reconnu", ok: rccmValide(v.rccm), poids: 15 },
+      { id: "p_rccm", lib: "Extrait RCCM fourni", ok: !!docs.rccm, poids: 10 },
+      { id: "p_ifu", lib: "Attestation IFU fournie", ok: !!docs.ifu, poids: 5 },
+      { id: "p_id", lib: "Pièce d'identité du représentant fournie", ok: !!docs.identite, poids: 15 },
+      { id: "tel", lib: "Téléphone béninois valide", ok: telValide(v.tel), poids: 5 },
+      { id: "mail", lib: "E-mail professionnel (domaine propre)", ok: emailPro(v.emailPro), poids: 5 },
+      { id: "adr", lib: "Adresse complète", ok: t(v.adresse).length >= 10, poids: 5 },
+      { id: "local", lib: "Photo du local ou de l'enseigne", ok: !!docs.local, poids: 5 },
+      { id: "web", lib: "Présence en ligne (site ou page)", ok: urlValide(v.siteWeb), poids: 5 },
+      { id: "desc", lib: "Activité décrite (40 caractères minimum)", ok: t(v.description).length >= 40, poids: 5 },
+      { id: "age", lib: "Compte ancien (7 jours ou plus)", ok: Number(ctx.ageCompteJours || 0) >= 7, poids: 5 },
+      { id: "sig", lib: "Aucun signalement ouvert", ok: Number(ctx.signalementsOuverts || 0) === 0, poids: 5 }
+    ];
+    let score = criteres.reduce((s, c) => s + (c.ok ? c.poids : 0), 0);
+    const alertes = [];
+    if (ctx.doublon){ alertes.push("IFU ou RCCM déjà utilisé par une autre entreprise"); score = Math.min(score, 40); }
+    if (Number(ctx.signalementsOuverts || 0) > 0) alertes.push(ctx.signalementsOuverts + " signalement(s) ouvert(s) contre cette entreprise");
+    if (ctx.suspendu) alertes.push("Compte suspendu");
+    const reco = alertes.length ? "À examiner avec attention" : score >= 80 ? "Approbation recommandée" : score >= 55 ? "Examen détaillé nécessaire" : "Compléments probables";
+    return { score, criteres, alertes, reco };
+  }
+
+    let maVerif = null, arretVerif = null, brouillon = null, docsFlags = {}, apercus = {};
+    const msVerif = t => (t && typeof t.toMillis === "function") ? t.toMillis() : (typeof t === "number" ? t : 0);
+    const dateFr = ms => new Date(ms).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    const heureFr = ms => new Date(ms).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    const EDITABLES = ["aucune", "brouillon", "complements", "refusee", "revoquee"];
+    const CHAMPS_TEXTE = ["entrepriseNom", "formeJuridique", "ifu", "rccm", "dateCreation", "secteur", "description", "adresse", "ville", "tel", "emailPro", "siteWeb", "repNom", "repFonction", "effectif"];
+    const LIMITES = { entrepriseNom: 60, formeJuridique: 30, ifu: 20, rccm: 30, dateCreation: 10, secteur: 60, description: 400, adresse: 120, ville: 40, tel: 30, emailPro: 80, siteWeb: 120, repNom: 60, repFonction: 50, effectif: 20 };
+
+    VERIF.demarrer = () => {
+      if (arretVerif || !user) return;
+      arretVerif = onSnapshot(doc(db, "verifications", user.uid), s => {
+        maVerif = s.exists() ? { id: s.id, ...s.data() } : null;
+        if (maVerif && maVerif.docs) docsFlags = Object.assign({}, maVerif.docs);
+        try { if (proOuvert && proOnglet === "verif" && !proSaisie) rendrePro(); } catch (e) { /* ignoré */ }
+      }, e => console.error("Vérification :", e));
+    };
+    VERIF.arreter = () => {
+      if (arretVerif){ try { arretVerif(); } catch (e) { /* ignoré */ } arretVerif = null; }
+      maVerif = null; brouillon = null; docsFlags = {}; apercus = {};
+    };
+    VERIF.statut = () => maVerif ? maVerif.statut : "aucune";
+    VERIF.besoinAction = () => ["complements", "refusee", "revoquee"].indexOf(VERIF.statut()) >= 0;
+
+    // Compression d'une photo de document (reste lisible, pèse moins de 330 000 caractères)
+    function lireImageVerif(fichier){
+      return new Promise((resolve, reject) => {
+        if (!fichier || !/^image\//.test(fichier.type)) return reject(new Error("format"));
+        const url = URL.createObjectURL(fichier);
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          const r = Math.min(1, 1400 / Math.max(img.width, img.height));
+          c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          let sortie = "";
+          for (const q of [0.82, 0.7, 0.58, 0.46, 0.36]){ sortie = c.toDataURL("image/jpeg", q); if (sortie.length < 330000) break; }
+          if (sortie.length >= 330000) return reject(new Error("taille"));
+          resolve(sortie);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("lecture")); };
+        img.src = url;
+      });
+    }
+
+    function initBrouillon(ent){
+      const base = maVerif || {};
+      brouillon = {};
+      CHAMPS_TEXTE.forEach(k => { brouillon[k] = base[k] != null ? base[k] : ""; });
+      if (!brouillon.entrepriseNom) brouillon.entrepriseNom = (ent && ent.nom) || "";
+      if (!brouillon.secteur) brouillon.secteur = (ent && ent.secteur) || "";
+      if (!brouillon.description) brouillon.description = (ent && ent.description) || "";
+      if (!brouillon.tel) brouillon.tel = (profil && profil.tel) || "";
+      if (!brouillon.ville) brouillon.ville = (profil && profil.ville) || "";
+      if (!brouillon.emailPro) brouillon.emailPro = (user && user.email) || "";
+      brouillon.declaration = base.declaration === true;
+    }
+    const verifCourante = () => Object.assign({}, brouillon, { docs: docsFlags });
+
+    function donneesAEcrire(statut){
+      const d = { uid: user.uid, docs: Object.assign({}, docsFlags), declaration: brouillon.declaration === true, maj: serverTimestamp() };
+      CHAMPS_TEXTE.forEach(k => { d[k] = String(brouillon[k] || "").trim().slice(0, LIMITES[k]); });
+      if (statut) d.statut = statut;
+      if (statut === "soumise"){
+        d.soumisLe = Date.now();
+        d.declaration = true;
+        d.journal = ((maVerif && maVerif.journal) || []).concat([{ t: Date.now(), qui: "entreprise", action: maVerif && maVerif.statut === "complements" ? "Compléments envoyés" : "Dossier soumis" }]).slice(-50);
+      }
+      return d;
+    }
+    async function ecrire(statut){
+      const existe = !!maVerif;
+      const d = donneesAEcrire(statut || (existe ? "" : "brouillon"));
+      await setDoc(doc(db, "verifications", user.uid), d, { merge: true });
+    }
+
+    // ---------- affichage ----------
+    function carteStatut(statut, verifiee){
+      const c = el("div", "vf-statut vf-" + (verifiee ? "verifiee" : statut));
+      const ic = el("span", "vf-statut-ico"); ic.innerHTML = verifiee ? SVG_VERIF : SVG_ENTR;
+      const tx = el("div", "vf-statut-txt");
+      const v = maVerif || {};
+      if (verifiee){
+        tx.append(el("b", "", "Entreprise vérifiée"), el("span", "", "Le badge s'affiche sur tes missions, tes offres d'emploi et tes prestations" + (v.decideLe ? ", depuis le " + dateFr(v.decideLe) : "") + "."));
+      } else if (statut === "soumise"){
+        const dep = Number(v.soumisLe) || msVerif(v.maj);
+        tx.append(el("b", "", "Dossier reçu"), el("span", "", (dep ? "Soumis le " + dateFr(dep) + ". " : "") + "Notre équipe l'examine sous " + DELAI_VERIF_H + " h ouvrées. Tu es prévenu(e) par e-mail à chaque étape : rien d'autre à faire."));
+      } else if (statut === "en_examen"){
+        tx.append(el("b", "", "Dossier en cours d'examen"), el("span", "", "Un membre de l'équipe vérifie tes informations et tes pièces. Tu seras prévenu(e) dès la décision."));
+      } else if (statut === "complements"){
+        tx.append(el("b", "", "Compléments demandés"), el("span", "", v.complements || "Merci de compléter ton dossier ci-dessous, puis de le renvoyer."));
+      } else if (statut === "refusee"){
+        tx.append(el("b", "", "Dossier refusé"), el("span", "", (v.motifRefus ? "Motif : " + v.motifRefus + ". " : "") + "Tu peux corriger ton dossier et le soumettre à nouveau."));
+      } else if (statut === "revoquee"){
+        tx.append(el("b", "", "Badge retiré"), el("span", "", (v.motifRefus ? "Motif : " + v.motifRefus + ". " : "") + "Tu peux déposer un nouveau dossier."));
+      } else if (statut === "brouillon"){
+        tx.append(el("b", "", "Dossier en préparation"), el("span", "", "Tes informations sont enregistrées. Complète-les puis envoie ton dossier."));
+      } else {
+        tx.append(el("b", "", "Fais vérifier ton entreprise"), el("span", "", "Le badge « Entreprise vérifiée » rassure les clients et les candidats, et met tes publications en valeur."));
+      }
+      c.append(ic, tx);
+      return c;
+    }
+    function frise(statut, verifiee){
+      const etapes = [["Dossier déposé", ["soumise", "en_examen", "complements", "verifiee", "refusee", "revoquee"]], ["Examen par l'équipe", ["en_examen", "complements", "verifiee", "refusee", "revoquee"]], ["Décision", ["verifiee", "refusee", "revoquee"]]];
+      const z = el("div", "vf-frise");
+      etapes.forEach(([l, ok], i) => {
+        const fait = verifiee ? true : ok.indexOf(statut) >= 0;
+        const e = el("div", "vf-etape" + (fait ? " fait" : ""));
+        e.append(el("i", "", String(i + 1)), el("span", "", l));
+        z.appendChild(e);
+      });
+      return z;
+    }
+    function resume(v){
+      const lignes = [["Nom", v.entrepriseNom], ["Forme juridique", v.formeJuridique], ["IFU", v.ifu], ["RCCM", v.rccm], ["Adresse", [v.adresse, v.ville].filter(Boolean).join(", ")], ["Téléphone", v.tel], ["E-mail", v.emailPro], ["Représentant", [v.repNom, v.repFonction].filter(Boolean).join(", ")]].filter(x => x[1]);
+      const z = el("div", "vf-resume");
+      lignes.forEach(([k, val]) => { const l = el("div", "vf-resume-ligne"); l.append(el("small", "", k), el("b", "", val)); z.appendChild(l); });
+      const p = el("div", "vf-resume-ligne");
+      p.append(el("small", "", "Pièces fournies"), el("b", "", PIECES_VERIF.filter(x => (v.docs || {})[x[0]]).map(x => x[1].split(" (")[0]).join(" · ") || "Aucune"));
+      z.appendChild(p);
+      return z;
+    }
+
+    VERIF.rendrePro = (z, ent) => {
+      const statut = VERIF.statut();
+      const verifiee = entreprisesVerifiees.has(user.uid) || statut === "verifiee";
+      z.appendChild(carteStatut(statut, verifiee));
+      if (statut !== "aucune" && statut !== "brouillon") z.appendChild(frise(statut, verifiee));
+      if (verifiee){
+        z.appendChild(el("div", "pro-titre", "Ce que ton badge change"));
+        const l = el("ul", "vf-liste");
+        ["Le badge « Entreprise vérifiée » apparaît sur toutes tes missions, offres et prestations.", "Les candidats et les clients te font davantage confiance.", "Tes informations légales restent confidentielles : elles ne sont vues que par notre équipe."].forEach(t => l.appendChild(el("li", "", t)));
+        z.appendChild(l);
+        if (maVerif) z.appendChild(resume(maVerif));
+        return;
+      }
+      if (EDITABLES.indexOf(statut) < 0){      // soumise ou en examen : consultation seulement
+        if (maVerif) { z.appendChild(el("div", "pro-titre", "Ton dossier")); z.appendChild(resume(maVerif)); }
+        return;
+      }
+      proSaisie = true;
+      if (!brouillon) initBrouillon(ent);
+
+      const intro = el("div", "vf-intro");
+      intro.append(el("b", "", "Ce que nous vérifions"), el("span", "", "Ton existence légale (IFU ou RCCM), l'identité de ton représentant et tes coordonnées. Tes documents sont lus uniquement par notre équipe et supprimés 30 jours après la décision. Délai habituel : " + DELAI_VERIF_H + " h ouvrées."));
+      z.appendChild(intro);
+
+      const barre = el("div", "vf-barre"); const rempli = el("i"); barre.appendChild(rempli);
+      const pctTxt = el("div", "vf-pct");
+      const manque = el("ul", "vf-manque");
+      const maj = () => {
+        const c = completudeVerif(verifCourante());
+        rempli.style.width = c.pct + "%";
+        pctTxt.textContent = "Dossier complet à " + c.pct + " %";
+        manque.innerHTML = "";
+        c.manquants.forEach(m => manque.appendChild(el("li", "", m)));
+        btnEnvoyer.disabled = false;
+        btnEnvoyer.classList.toggle("sec", !c.complet);
+      };
+      const btnEnvoyer = bouton("Envoyer mon dossier", "", async () => envoyer());
+      z.append(pctTxt, barre, manque);
+
+      const sect = (num, titre) => { const s = el("div", "sect"); const t = el("div", "sect-titre"); t.append(el("span", "sect-num", String(num)), document.createTextNode(titre)); s.appendChild(t); z.appendChild(s); return s; };
+      const champ = (parent, libelle, cle, o) => {
+        o = o || {};
+        const lab = el("label", "champ");
+        lab.appendChild(el("span", "", libelle + (o.facultatif ? " (facultatif)" : "")));
+        let inp;
+        if (o.options){ inp = document.createElement("select"); [""].concat(o.options).forEach(v => { const op = el("option", "", v || "Choisir…"); op.value = v; inp.appendChild(op); }); }
+        else if (o.textarea){ inp = document.createElement("textarea"); inp.rows = 3; }
+        else { inp = document.createElement("input"); inp.type = o.type || "text"; }
+        if (o.max) inp.maxLength = o.max;
+        if (o.placeholder) inp.placeholder = o.placeholder;
+        if (o.mode) inp.inputMode = o.mode;
+        inp.id = "vf-" + cle;
+        inp.value = brouillon[cle] || "";
+        let ind = null;
+        if (o.indice){ ind = el("small", "vf-indice"); }
+        const refl = () => { brouillon[cle] = inp.value; if (ind){ const r = o.indice(inp.value); ind.textContent = r[1]; ind.className = "vf-indice " + (r[0] ? "ok" : ""); } maj(); };
+        inp.addEventListener("input", refl);
+        inp.addEventListener("change", refl);
+        lab.appendChild(inp);
+        if (ind){ lab.appendChild(ind); const r = o.indice(inp.value); ind.textContent = r[1]; ind.className = "vf-indice " + (r[0] ? "ok" : ""); }
+        parent.appendChild(lab);
+        return inp;
+      };
+      const s1 = sect(1, "Identité légale");
+      champ(s1, "Nom de l'entreprise", "entrepriseNom", { max: 60 });
+      champ(s1, "Forme juridique", "formeJuridique", { options: FORMES_JUR });
+      champ(s1, "IFU (13 chiffres)", "ifu", { max: 20, mode: "numeric", placeholder: "3201900012345", facultatif: true, indice: v => !v ? [false, "Au moins l'IFU ou le RCCM est demandé."] : ifuValide(v) ? [true, "Format reconnu."] : [false, "13 chiffres attendus."] });
+      champ(s1, "Numéro RCCM", "rccm", { max: 30, placeholder: "RB/COT/19 B 12345", facultatif: true, indice: v => !v ? [false, "Au moins l'IFU ou le RCCM est demandé."] : rccmValide(v) ? [true, "Format reconnu."] : [false, "Format usuel : RB/COT/19 B 12345."] });
+      champ(s1, "Année de création", "dateCreation", { max: 10, mode: "numeric", placeholder: "2019", facultatif: true });
+      const s2 = sect(2, "Activité et coordonnées");
+      champ(s2, "Secteur d'activité", "secteur", { max: 60 });
+      champ(s2, "Description de l'activité", "description", { textarea: true, max: 400, placeholder: "Ce que fait ton entreprise, ses clients, ses références…", facultatif: true });
+      champ(s2, "Adresse du siège (quartier, repère)", "adresse", { max: 120 });
+      champ(s2, "Ville", "ville", { max: 40 });
+      champ(s2, "Téléphone professionnel", "tel", { max: 30, mode: "tel", placeholder: "+229 97 00 00 00", indice: v => !v ? [false, ""] : telValide(v) ? [true, "Numéro valide."] : [false, "Numéro béninois attendu (8 ou 10 chiffres)."] });
+      champ(s2, "E-mail professionnel", "emailPro", { max: 80, mode: "email", facultatif: true, indice: v => !v ? [false, ""] : emailPro(v) ? [true, "Adresse professionnelle."] : emailValide(v) ? [false, "Adresse personnelle (gmail, yahoo…) : une adresse de ton entreprise est préférable."] : [false, "Adresse invalide."] });
+      champ(s2, "Site web ou page Facebook", "siteWeb", { max: 120, placeholder: "www.monentreprise.bj", facultatif: true });
+      champ(s2, "Effectif", "effectif", { options: EFFECTIFS, facultatif: true });
+      const s3 = sect(3, "Représentant légal");
+      champ(s3, "Nom et prénom", "repNom", { max: 60 });
+      champ(s3, "Fonction", "repFonction", { max: 50, placeholder: "Gérant, directrice, président…" });
+
+      const s4 = sect(4, "Pièces justificatives");
+      s4.appendChild(el("p", "rec-aide", "Prends une photo nette (document entier, lisible) ou une capture d'écran. Formats image uniquement (JPG ou PNG). Obligatoires : la pièce d'identité du représentant et l'extrait RCCM ou l'attestation IFU."));
+      const zonePieces = el("div", "vf-pieces");
+      s4.appendChild(zonePieces);
+      const dessinerPieces = () => {
+        zonePieces.innerHTML = "";
+        PIECES_VERIF.forEach(([type, lib]) => {
+          const l = el("div", "vf-piece" + (docsFlags[type] ? " ok" : ""));
+          const mini = el("div", "vf-miniature");
+          if (apercus[type]){ const i = document.createElement("img"); i.src = apercus[type]; i.alt = lib; mini.appendChild(i); } else mini.textContent = docsFlags[type] ? "✓" : "+";
+          const tx = el("div", "vf-piece-txt"); tx.append(el("b", "", lib), el("small", "", docsFlags[type] ? "Fournie" : (type === "local" ? "Facultative" : "Manquante")));
+          const act = el("div", "vf-piece-act");
+          act.appendChild(bouton(docsFlags[type] ? "Remplacer" : "Ajouter", "sec mini", async () => ajouterPiece(type)));
+          if (docsFlags[type]) act.appendChild(bouton("Retirer", "lien", async () => retirerPiece(type)));
+          l.append(mini, tx, act);
+          zonePieces.appendChild(l);
+        });
+      };
+      const ajouterPiece = async type => {
+        const sel = document.createElement("input"); sel.type = "file"; sel.accept = "image/*";
+        sel.addEventListener("change", async () => {
+          const f = sel.files && sel.files[0];
+          if (!f) return;
+          try {
+            const data = await lireImageVerif(f);
+            await setDoc(doc(db, "verifDocs", user.uid + "_" + type), { uid: user.uid, type, data, createdAt: serverTimestamp() });
+            docsFlags[type] = true; apercus[type] = data;
+            await ecrire("");
+            dessinerPieces(); maj();
+          } catch (e){ console.error(e); afficherMessage("Pièce non enregistrée|Choisis une photo ou une capture (JPG, PNG), puis réessaie."); }
+        });
+        sel.click();
+      };
+      const retirerPiece = async type => {
+        try {
+          await deleteDoc(doc(db, "verifDocs", user.uid + "_" + type));
+          docsFlags[type] = false; delete apercus[type];
+          await ecrire("");
+          dessinerPieces(); maj();
+        } catch (e){ console.error(e); afficherMessage("Action impossible|Réessaie dans un instant."); }
+      };
+      dessinerPieces();
+
+      const s5 = sect(5, "Déclaration");
+      const decl = el("label", "check");
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = brouillon.declaration === true;
+      cb.addEventListener("change", () => { brouillon.declaration = cb.checked; maj(); });
+      decl.append(cb, el("span", "", "Je certifie sur l'honneur que ces informations et ces pièces sont exactes, et j'autorise Bohicon Jobs à les vérifier."));
+      s5.appendChild(decl);
+
+      const envoyer = async () => {
+        const c = completudeVerif(verifCourante());
+        if (!c.complet){ afficherMessage("Dossier incomplet|À compléter : " + c.manquants.slice(0, 3).join(", ") + (c.manquants.length > 3 ? "…" : "") + "."); return; }
+        if (!(await confirmer("Ton dossier sera examiné par notre équipe sous " + DELAI_VERIF_H + " h ouvrées. Tu ne pourras plus le modifier pendant l'examen.", { titre: "Envoyer mon dossier", ok: "Envoyer" }))) return;
+        try { await ecrire("soumise"); }
+        catch (e){ console.error(e); afficherMessage("Dossier non envoyé|Vérifie ta connexion puis réessaie."); return; }
+        brouillon = null; proSaisie = false;
+        afficherMessage("Dossier envoyé|Notre équipe l'examine sous " + DELAI_VERIF_H + " h ouvrées. Tu es prévenu(e) par e-mail.", "succes");
+        rendrePro();
+      };
+      const actions = el("div", "vf-actions");
+      actions.appendChild(bouton("Enregistrer le brouillon", "sec", async () => {
+        try { await ecrire(""); afficherMessage("Brouillon enregistré|Tu peux reprendre plus tard.", "succes"); }
+        catch (e){ console.error(e); afficherMessage("Brouillon non enregistré|Complète au moins le nom de l'entreprise puis réessaie."); }
+      }));
+      actions.appendChild(btnEnvoyer);
+      z.appendChild(actions);
+      maj();
+    };
+    VERIF.pret = true;
+  } catch (e) {
+    console.error("Module Vérification indisponible :", e);
   }
 
 </script>

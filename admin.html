@@ -193,6 +193,46 @@
   .chg-logo,.acces-logo{background:var(--logo-perle) center/cover no-repeat;color:transparent;font-size:0;text-shadow:none;border:1px solid rgba(242,194,48,.65)}
   .chg-logo{box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 7px rgba(242,194,48,.14)}
   .acces-logo{box-shadow:0 16px 30px -14px rgba(0,0,0,.7),0 0 0 4px rgba(242,194,48,.14)}
+
+  /* ===== Vérification des entreprises ===== */
+  .vf-rang{display:flex;align-items:center;gap:12px}
+  .vf-corps{flex:1;min-width:0}
+  .vf-score{--c:#c0392b;position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p) * 1%),#e8efe9 0)}
+  .vf-score::before{content:"";position:absolute;top:5px;right:5px;bottom:5px;left:5px;border-radius:50%;background:#fff}
+  .vf-score b{position:relative;font-size:.95rem;color:#12261b}
+  .vf-score.haut{--c:#12995a}
+  .vf-score.moyen{--c:#e0a100}
+  .vf-tete{display:flex;align-items:center;gap:14px;margin:12px 0}
+  .vf-tete .vf-score{width:72px;height:72px}
+  .vf-tete h3{margin:0 0 4px}
+  .vf-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+  .vf-criteres{display:grid;gap:6px;margin-bottom:12px}
+  .vf-critere{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:#fdf1ef;font-size:.84rem}
+  .vf-critere i{flex:none;width:20px;font-style:normal;font-weight:700;text-align:center;color:#c0392b}
+  .vf-critere.ok{background:#eef8f2}
+  .vf-critere.ok i{color:#12995a}
+  .vf-critere span{flex:1}
+  .vf-critere small{font-weight:700;color:#6b7c72}
+  .vf-info{display:grid;gap:6px;margin-bottom:10px}
+  .vf-info-ligne{display:flex;flex-direction:column;padding:8px 12px;border-radius:12px;background:#f5faf7}
+  .vf-info-ligne small{font-size:.7rem;color:#6b7c72}
+  .vf-info-ligne b{font-size:.88rem;font-weight:600;word-break:break-word}
+  .vf-pieces-adm{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .vf-piece-adm small{display:block;margin-bottom:4px;font-size:.72rem;color:#6b7c72}
+  .vf-piece-img{display:flex;align-items:center;justify-content:center;min-height:110px;padding:4px;overflow:hidden;border:1px dashed #cfd8d2;border-radius:12px;background:#f7faf8;font-size:.78rem;text-align:center;color:#6b7c72}
+  .vf-piece-img img{width:100%;max-height:200px;border-radius:8px;object-fit:cover;cursor:zoom-in}
+  .vf-controles{display:grid;gap:6px;margin-bottom:10px}
+  .vf-decision{margin:8px 0 14px}
+  .vf-journal-ligne{margin-bottom:6px;padding:8px 12px;border-left:3px solid #12995a;border-radius:0 10px 10px 0;background:#f5faf7}
+  .vf-journal-ligne small{display:block;font-size:.7rem;color:#6b7c72}
+  .vf-zoom{position:fixed;top:0;right:0;bottom:0;left:0;z-index:600;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.88);cursor:zoom-out}
+  .vf-zoom img{max-width:100%;max-height:100%;border-radius:8px}
+  .cc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .cc-chip{width:auto;margin:0;padding:8px 14px;border:1.5px solid #dfe9e3;border-radius:999px;background:#fff;color:#5f7468;font-size:.8rem;font-weight:600;box-shadow:none}
+  .cc-chip.on{border-color:#0b6b3a;background:#0b6b3a;color:#fff}
+  #t-verif textarea,#t-verif input[type=search]{width:100%;box-sizing:border-box;margin:0 0 8px}
+  #t-verif .tuiles + .info{margin-top:12px}
+  #t-verif h3{margin:18px 0 8px}
 </style>
 </head>
 <body>
@@ -244,6 +284,7 @@
       <button class="onglet" data-t="cands" type="button" id="onglet-cands">Candidatures</button>
       <button class="onglet" data-t="recrut" type="button" id="onglet-recrut">Recrutements</button>
       <button class="onglet" data-t="presta" type="button" id="onglet-presta">Prestations</button>
+      <button class="onglet" data-t="verif" type="button" id="onglet-verif">Vérifications</button>
       <button class="onglet" data-t="validation" type="button" id="onglet-validation">À valider</button>
       <button class="onglet" data-t="signalements" type="button" id="onglet-sig">Signalements</button>
       <button class="onglet" data-t="bannieres" type="button">Bannières</button>
@@ -266,6 +307,8 @@
       <div id="compteurs-inscr" class="tuiles"></div>
       <div id="liste-inscr"></div>
     </div>
+
+    <div id="t-verif" class="card cache"></div>
 
     <div id="t-presta" class="card cache"></div>
 
@@ -495,6 +538,7 @@
   let pushTokens = [], pushEtat = null;
   let offresAdm = [], postulAdm = [];
   let prestaAdm = [], devisAdm = [], cmdAdm = [], avisAdm = [];
+  let verifs = [], verifSel = null, verifFiltre = "atraiter", verifRecherche = "", premierVerifs = true;
   let editionId = null;
   let annonceAdmin = null, annonceRemplie = false;
 
@@ -613,13 +657,17 @@
       }
       if (u.entreprise && u.entreprise.nom){
         const verifiee = entreprisesV.has(u.id);
-        btns.appendChild(bouton(verifiee ? "Retirer le badge" : "Vérifier l'entreprise", verifiee ? "sec mini" : "mini", async () => {
+        btns.appendChild(bouton(verifiee ? "Retirer le badge" : "Examiner le dossier", verifiee ? "sec mini" : "mini", async () => {
           if (verifiee){
             if (!(await confirmer("Le badge « Entreprise vérifiée » disparaîtra de ses annonces.", { titre: "Retirer la vérification", ok: "Retirer", danger: true }))) return;
             await updateDoc(doc(db, "entreprises", u.id), { verifiee: false });
+            if (verifs.some(v => v.id === u.id)) await setDoc(doc(db, "verifications", u.id), { statut: "revoquee", motifRefus: "Retiré par l'équipe", decideLe: Date.now(), maj: serverTimestamp() }, { merge: true });
           } else {
-            if (!(await confirmer("Le badge « Entreprise vérifiée » s'affichera sur toutes ses annonces. Vérifie d'abord que l'entreprise existe réellement.", { titre: "Vérifier l'entreprise", ok: "Vérifier" }))) return;
-            await setDoc(doc(db, "entreprises", u.id), { verifiee: true, nom: u.entreprise.nom, secteur: u.entreprise.secteur || "", depuis: serverTimestamp() }, { merge: true });
+            verifSel = u.id;
+            const t = document.querySelector('.onglet[data-t="verif"]');
+            if (t) t.click();
+            rendreVerif();
+            window.scrollTo({ top: 0 });
           }
         }));
       }
@@ -1355,6 +1403,303 @@
     });
   }
 
+  // ---------- Vérification des entreprises : traitement des dossiers ----------
+  // ---------- Vérification des entreprises : règles communes ----------
+  const FORMES_JUR = ["Entreprise individuelle", "SARL", "SA", "SAS", "Association / ONG", "Coopérative", "Autre"];
+  const EFFECTIFS = ["1 à 5", "6 à 20", "21 à 50", "Plus de 50"];
+  const PIECES_VERIF = [["rccm", "Extrait du registre du commerce (RCCM)"], ["ifu", "Attestation d'identifiant fiscal (IFU)"], ["identite", "Pièce d'identité du représentant"], ["local", "Photo du local ou de l'enseigne"]];
+  const STATUTS_VERIF = { brouillon: "Brouillon", soumise: "Soumise", en_examen: "En examen", complements: "Compléments demandés", verifiee: "Vérifiée", refusee: "Refusée", revoquee: "Badge retiré" };
+  const DOMAINES_GRATUITS = ["gmail.com", "yahoo.fr", "yahoo.com", "hotmail.com", "hotmail.fr", "outlook.com", "outlook.fr", "live.com", "live.fr", "icloud.com", "aol.com", "gmx.com", "gmx.fr", "proton.me", "protonmail.com", "mail.com", "yandex.com"];
+  const normIfu = s => String(s || "").replace(/\D/g, "");
+  const ifuValide = s => /^\d{13}$/.test(normIfu(s));
+  const normRccm = s => String(s || "").toUpperCase().replace(/\s+/g, "");
+  const rccmValide = s => /^RB\/[A-Z]{3,4}\/\d{2}[A-Z]\d{2,6}$/.test(normRccm(s));
+  function telValide(s){
+    let d = String(s || "").replace(/\D/g, "");
+    if (d.indexOf("00229") === 0) d = d.slice(5); else if (d.indexOf("229") === 0 && d.length > 10) d = d.slice(3);
+    return /^(01)?\d{8}$/.test(d);
+  }
+  const emailValide = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s || "").trim());
+  const emailPro = s => emailValide(s) && DOMAINES_GRATUITS.indexOf(String(s).trim().toLowerCase().split("@")[1]) < 0;
+  const urlValide = s => /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(String(s || "").trim());
+  const DELAI_VERIF_H = 48;
+
+  // Éléments indispensables pour pouvoir soumettre le dossier
+  function completudeVerif(v){
+    const docs = (v && v.docs) || {};
+    const t = x => String(x || "").trim();
+    const liste = [
+      { id: "nom", lib: "Nom de l'entreprise", ok: t(v.entrepriseNom).length >= 2 },
+      { id: "forme", lib: "Forme juridique", ok: !!t(v.formeJuridique) },
+      { id: "ident", lib: "IFU ou numéro RCCM", ok: !!(t(v.ifu) || t(v.rccm)) },
+      { id: "tel", lib: "Téléphone valide", ok: telValide(v.tel) },
+      { id: "adresse", lib: "Adresse du siège", ok: t(v.adresse).length >= 8 && !!t(v.ville) },
+      { id: "rep", lib: "Nom et fonction du représentant", ok: t(v.repNom).length >= 3 && t(v.repFonction).length >= 2 },
+      { id: "p_id", lib: "Pièce d'identité du représentant", ok: !!docs.identite },
+      { id: "p_ent", lib: "Extrait RCCM ou attestation IFU", ok: !!(docs.rccm || docs.ifu) },
+      { id: "decl", lib: "Déclaration sur l'honneur", ok: v.declaration === true }
+    ];
+    const faits = liste.filter(x => x.ok).length;
+    return { liste, pct: Math.round(faits / liste.length * 100), complet: faits === liste.length, manquants: liste.filter(x => !x.ok).map(x => x.lib) };
+  }
+
+  // Indice de confiance (sur 100) calculé automatiquement : aide à la décision, jamais une décision
+  function evaluerDossier(v, ctx){
+    ctx = ctx || {};
+    const docs = v.docs || {};
+    const t = x => String(x || "").trim();
+    const criteres = [
+      { id: "ifu", lib: "IFU au bon format (13 chiffres)", ok: ifuValide(v.ifu), poids: 15 },
+      { id: "rccm", lib: "RCCM au format reconnu", ok: rccmValide(v.rccm), poids: 15 },
+      { id: "p_rccm", lib: "Extrait RCCM fourni", ok: !!docs.rccm, poids: 10 },
+      { id: "p_ifu", lib: "Attestation IFU fournie", ok: !!docs.ifu, poids: 5 },
+      { id: "p_id", lib: "Pièce d'identité du représentant fournie", ok: !!docs.identite, poids: 15 },
+      { id: "tel", lib: "Téléphone béninois valide", ok: telValide(v.tel), poids: 5 },
+      { id: "mail", lib: "E-mail professionnel (domaine propre)", ok: emailPro(v.emailPro), poids: 5 },
+      { id: "adr", lib: "Adresse complète", ok: t(v.adresse).length >= 10, poids: 5 },
+      { id: "local", lib: "Photo du local ou de l'enseigne", ok: !!docs.local, poids: 5 },
+      { id: "web", lib: "Présence en ligne (site ou page)", ok: urlValide(v.siteWeb), poids: 5 },
+      { id: "desc", lib: "Activité décrite (40 caractères minimum)", ok: t(v.description).length >= 40, poids: 5 },
+      { id: "age", lib: "Compte ancien (7 jours ou plus)", ok: Number(ctx.ageCompteJours || 0) >= 7, poids: 5 },
+      { id: "sig", lib: "Aucun signalement ouvert", ok: Number(ctx.signalementsOuverts || 0) === 0, poids: 5 }
+    ];
+    let score = criteres.reduce((s, c) => s + (c.ok ? c.poids : 0), 0);
+    const alertes = [];
+    if (ctx.doublon){ alertes.push("IFU ou RCCM déjà utilisé par une autre entreprise"); score = Math.min(score, 40); }
+    if (Number(ctx.signalementsOuverts || 0) > 0) alertes.push(ctx.signalementsOuverts + " signalement(s) ouvert(s) contre cette entreprise");
+    if (ctx.suspendu) alertes.push("Compte suspendu");
+    const reco = alertes.length ? "À examiner avec attention" : score >= 80 ? "Approbation recommandée" : score >= 55 ? "Examen détaillé nécessaire" : "Compléments probables";
+    return { score, criteres, alertes, reco };
+  }
+
+  const JOUR_MS = 86400000;
+  const msVd = t => (t && typeof t.toMillis === "function") ? t.toMillis() : (typeof t === "number" ? t : 0);
+  const dureeTexte = d => { const h = Math.floor(d / 3600000); return h < 1 ? "moins d'1 h" : h < 48 ? h + " h" : Math.floor(h / 24) + " j"; };
+  const ORDRE_VERIF = { soumise: 0, en_examen: 1, complements: 2, verifiee: 3, refusee: 4, revoquee: 5, brouillon: 6 };
+  const CLASSE_VERIF = { soumise: "b-attente", en_examen: "b-attente", complements: "b-attente", verifiee: "b-disponible", refusee: "b-refusee", revoquee: "b-refusee", brouillon: "b-gris" };
+  const CONTROLES = [["id_conforme", "Pièce d'identité lisible et conforme"], ["rccm_ok", "RCCM authentique et à jour"], ["ifu_ok", "IFU concordant avec l'entreprise"], ["activite_ok", "Activité confirmée (appel, visite ou référence)"], ["nom_ok", "Nom cohérent sur tous les documents"]];
+  const soumisA = v => Number(v.soumisLe) || msVd(v.maj) || 0;
+  const enRetard = v => ["soumise", "en_examen"].indexOf(v.statut) >= 0 && soumisA(v) && Date.now() - soumisA(v) > DELAI_VERIF_H * 3600000;
+
+  function contexteVerif(v){
+    const u = users.find(x => x.id === v.id) || {};
+    const age = ms(u) ? (Date.now() - ms(u)) / JOUR_MS : 0;
+    const ifuN = normIfu(v.ifu), rccmN = normRccm(v.rccm);
+    return {
+      ageCompteJours: age, user: u, suspendu: !!u.suspendu,
+      signalementsOuverts: signalements.filter(s => s.cibleUid === v.id && (s.statut || "ouvert") === "ouvert").length,
+      doublon: verifs.some(o => o.id !== v.id && ((ifuN && normIfu(o.ifu) === ifuN) || (rccmN && normRccm(o.rccm) === rccmN))),
+      missionsPubliees: missions.filter(m => m.uid === v.id).length,
+      missionsTerminees: missions.filter(m => m.uid === v.id && st(m) === "terminee").length
+    };
+  }
+  function agrandirPiece(src){
+    const f = el("div", "vf-zoom");
+    const i = document.createElement("img"); i.src = src; i.alt = "";
+    f.appendChild(i);
+    f.addEventListener("click", () => f.remove());
+    document.body.appendChild(f);
+  }
+  const anneau = score => { const a = el("div", "vf-score " + (score >= 80 ? "haut" : score >= 55 ? "moyen" : "bas")); a.style.setProperty("--p", String(score)); a.appendChild(el("b", "", String(score))); return a; };
+  const nomEntrepriseV = v => v.entrepriseNom || (users.find(x => x.id === v.id) || {}).entreprise && (users.find(x => x.id === v.id).entreprise.nom) || "Entreprise";
+
+  function rendreVerif(){
+    const z = $("t-verif");
+    z.innerHTML = "";
+    const aTraiter = verifs.filter(v => ["soumise", "en_examen"].indexOf(v.statut) >= 0);
+    $("onglet-verif").textContent = "Vérifications" + (aTraiter.length ? " (" + aTraiter.length + ")" : "");
+    z.appendChild(el("h2", "", "Vérification des entreprises"));
+    if (verifSel){ vueDetailVerif(z, verifSel); return; }
+
+    const decidees = verifs.filter(v => v.decideLe && soumisA(v));
+    const delaiMoyen = decidees.length ? decidees.reduce((s, v) => s + (v.decideLe - soumisA(v)), 0) / decidees.length : 0;
+    const tuile = (v, l) => { const t = el("div", "tuile-s"); t.append(el("b", "", String(v)), el("span", "", l)); return t; };
+    const g = el("div", "tuiles");
+    g.append(tuile(aTraiter.length, "À traiter"), tuile(verifs.filter(enRetard).length, "En retard (+" + DELAI_VERIF_H + " h)"), tuile(verifs.filter(v => v.statut === "complements").length, "Compléments attendus"),
+      tuile(verifs.filter(v => v.statut === "verifiee").length, "Vérifiées"), tuile(verifs.filter(v => v.statut === "refusee").length, "Refusées"), tuile(decidees.length ? dureeTexte(delaiMoyen) : "—", "Délai moyen"));
+    z.appendChild(g);
+    z.appendChild(el("div", "info", "Un indice de confiance est calculé automatiquement pour t'aider ; la décision reste la tienne. Les pièces sont supprimées 30 jours après la décision."));
+
+    const chips = el("div", "cc-chips");
+    [["atraiter", "À traiter"], ["complements", "Compléments"], ["verifiee", "Vérifiées"], ["refusee", "Refusées"], ["tout", "Tous"]].forEach(([k, l]) => {
+      const n = k === "tout" ? verifs.length : k === "atraiter" ? aTraiter.length : verifs.filter(v => k === "refusee" ? ["refusee", "revoquee"].indexOf(v.statut) >= 0 : v.statut === k).length;
+      const b = el("button", "cc-chip" + (verifFiltre === k ? " on" : ""), l + " (" + n + ")");
+      b.type = "button";
+      b.addEventListener("click", () => { verifFiltre = k; rendreVerif(); });
+      chips.appendChild(b);
+    });
+    z.appendChild(chips);
+    const rech = document.createElement("input");
+    rech.type = "search"; rech.placeholder = "Rechercher une entreprise, un IFU, une ville…"; rech.value = verifRecherche;
+    rech.addEventListener("input", () => { verifRecherche = rech.value; const pos = rech.selectionStart; rendreVerif(); const n = document.querySelector("#t-verif input[type=search]"); if (n){ n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { /* ignoré */ } } });
+    z.appendChild(rech);
+
+    const q = String(verifRecherche || "").toLowerCase().trim();
+    const liste = verifs.filter(v => {
+      if (verifFiltre === "atraiter" && ["soumise", "en_examen"].indexOf(v.statut) < 0) return false;
+      if (verifFiltre === "complements" && v.statut !== "complements") return false;
+      if (verifFiltre === "verifiee" && v.statut !== "verifiee") return false;
+      if (verifFiltre === "refusee" && ["refusee", "revoquee"].indexOf(v.statut) < 0) return false;
+      if (v.statut === "brouillon" && verifFiltre !== "tout") return false;
+      return !q || [v.entrepriseNom, v.ifu, v.rccm, v.ville, v.repNom].join(" ").toLowerCase().indexOf(q) >= 0;
+    }).sort((a, b) => (ORDRE_VERIF[a.statut] - ORDRE_VERIF[b.statut]) || (soumisA(a) - soumisA(b)));
+    if (!liste.length) z.appendChild(el("div", "vide", "Aucun dossier dans cette catégorie."));
+    liste.forEach(v => {
+      const ctx = contexteVerif(v), ev = evaluerDossier(v, ctx);
+      const r = el("div", "rang vf-rang");
+      r.appendChild(anneau(ev.score));
+      const gg = el("div", "vf-corps");
+      const t = el("div", "h-titre", nomEntrepriseV(v) + (v.formeJuridique ? " · " + v.formeJuridique : ""));
+      t.appendChild(el("span", "badge " + (CLASSE_VERIF[v.statut] || "b-gris"), STATUTS_VERIF[v.statut] || v.statut));
+      if (enRetard(v)) t.appendChild(el("span", "badge b-refusee", "En retard"));
+      if (ctx.doublon) t.appendChild(el("span", "badge b-refusee", "Doublon"));
+      gg.appendChild(t);
+      gg.appendChild(el("div", "h-sous", [v.ville, soumisA(v) ? "Soumis il y a " + dureeTexte(Date.now() - soumisA(v)) : "Non soumis", Object.keys(v.docs || {}).filter(k => v.docs[k]).length + " pièce(s)"].filter(Boolean).join(" · ")));
+      gg.appendChild(el("div", "h-sous", ev.reco));
+      const btns = el("div", "btns");
+      btns.appendChild(bouton("Examiner", "mini", async () => { verifSel = v.id; rendreVerif(); window.scrollTo({ top: 0 }); }));
+      r.append(gg, btns);
+      z.appendChild(r);
+    });
+  }
+
+  function vueDetailVerif(z, id){
+    z.appendChild(bouton("← Retour aux dossiers", "sec mini", async () => { verifSel = null; rendreVerif(); }));
+    const v = verifs.find(x => x.id === id);
+    const u = users.find(x => x.id === id) || {};
+    if (!v){
+      z.appendChild(el("div", "vide", "Aucun dossier déposé par " + ((u.entreprise && u.entreprise.nom) || "cette entreprise") + "."));
+      if (u.entreprise && u.entreprise.nom) z.appendChild(bouton("Vérifier manuellement (sans dossier)", "sec", async () => {
+        if (!(await confirmer("Le badge « Entreprise vérifiée » s'affichera sur toutes ses publications. À ne faire qu'après une vérification hors plateforme.", { titre: "Vérification manuelle", ok: "Vérifier" }))) return;
+        await setDoc(doc(db, "verifications", id), { uid: id, entrepriseNom: u.entreprise.nom, statut: "verifiee", manuelle: true, decideLe: Date.now(), journal: [{ t: Date.now(), qui: "admin", par: (moi && moi.email) || "", action: "Vérification manuelle sans dossier", note: "" }], maj: serverTimestamp() });
+        await setDoc(doc(db, "entreprises", id), { verifiee: true, nom: u.entreprise.nom, secteur: u.entreprise.secteur || "", depuis: serverTimestamp() }, { merge: true });
+        verifSel = null; rendreVerif();
+      }));
+      return;
+    }
+    const ctx = contexteVerif(v), ev = evaluerDossier(v, ctx), ref = doc(db, "verifications", id);
+    const entree = (action, note) => ({ t: Date.now(), qui: "admin", par: (moi && moi.email) || "", action, note: note || "" });
+    const journal = (action, note) => (v.journal || []).concat([entree(action, note)]).slice(-60);
+
+    const tete = el("div", "vf-tete");
+    tete.appendChild(anneau(ev.score));
+    const tt = el("div", "vf-tete-txt");
+    tt.appendChild(el("h3", "", nomEntrepriseV(v)));
+    const bg = el("div", "vf-badges");
+    bg.appendChild(el("span", "badge " + (CLASSE_VERIF[v.statut] || "b-gris"), STATUTS_VERIF[v.statut] || v.statut));
+    if (enRetard(v)) bg.appendChild(el("span", "badge b-refusee", "En retard"));
+    tt.appendChild(bg);
+    tt.appendChild(el("div", "h-sous", ev.reco + (soumisA(v) ? " · soumis le " + dateHeure(soumisA(v)) : "")));
+    tete.appendChild(tt);
+    z.appendChild(tete);
+    ev.alertes.forEach(a => z.appendChild(el("div", "erreur", a)));
+    if (v.statut === "complements" && v.complements) z.appendChild(el("div", "info", "Compléments demandés : " + v.complements));
+    if (v.motifRefus && ["refusee", "revoquee"].indexOf(v.statut) >= 0) z.appendChild(el("div", "info", "Motif : " + v.motifRefus));
+
+    z.appendChild(el("h3", "", "Indice de confiance"));
+    const crit = el("div", "vf-criteres");
+    ev.criteres.forEach(c => { const l = el("div", "vf-critere" + (c.ok ? " ok" : "")); l.append(el("i", "", c.ok ? "✓" : "✗"), el("span", "", c.lib), el("small", "", (c.ok ? "+" : "0/") + c.poids)); crit.appendChild(l); });
+    z.appendChild(crit);
+
+    z.appendChild(el("h3", "", "Informations déclarées"));
+    const tab = el("div", "vf-info");
+    [["Forme juridique", v.formeJuridique], ["IFU", v.ifu], ["RCCM", v.rccm], ["Année de création", v.dateCreation], ["Secteur", v.secteur], ["Activité", v.description], ["Adresse", [v.adresse, v.ville].filter(Boolean).join(", ")],
+      ["Téléphone", v.tel], ["E-mail", v.emailPro], ["Site / page", v.siteWeb], ["Effectif", v.effectif], ["Représentant", [v.repNom, v.repFonction].filter(Boolean).join(" — ")], ["Compte (e-mail)", u.email]].filter(x => x[1]).forEach(([k, val]) => {
+      const l = el("div", "vf-info-ligne"); l.append(el("small", "", k), el("b", "", val)); tab.appendChild(l);
+    });
+    z.appendChild(tab);
+    const wa = u.tel ? lienWa(u.tel, "Bonjour, ici Bohicon Jobs au sujet de la vérification de " + nomEntrepriseV(v) + ".") : "";
+    if (wa){ const a = el("a", "lien-menu", "Contacter par WhatsApp"); a.href = wa; a.target = "_blank"; a.rel = "noopener"; z.appendChild(a); }
+
+    z.appendChild(el("h3", "", "Contexte sur la plateforme"));
+    const cx = el("div", "tuiles");
+    const tu = (val, l) => { const t = el("div", "tuile-s"); t.append(el("b", "", String(val)), el("span", "", l)); return t; };
+    cx.append(tu(Math.floor(ctx.ageCompteJours) + " j", "Ancienneté du compte"), tu(ctx.missionsPubliees, "Missions publiées"), tu(ctx.missionsTerminees, "Missions terminées"), tu(ctx.signalementsOuverts, "Signalements ouverts"));
+    z.appendChild(cx);
+
+    z.appendChild(el("h3", "", "Pièces justificatives"));
+    const grille = el("div", "vf-pieces-adm");
+    PIECES_VERIF.forEach(([type, lib]) => {
+      const c = el("div", "vf-piece-adm");
+      c.appendChild(el("small", "", lib));
+      const zone = el("div", "vf-piece-img");
+      if ((v.docs || {})[type]){
+        zone.textContent = "Chargement…";
+        getDoc(doc(db, "verifDocs", id + "_" + type)).then(s => {
+          zone.textContent = "";
+          if (s.exists() && s.data().data){ const i = document.createElement("img"); i.src = s.data().data; i.alt = lib; i.addEventListener("click", () => agrandirPiece(s.data().data)); zone.appendChild(i); }
+          else zone.textContent = "Pièce supprimée";
+        }).catch(() => { zone.textContent = "Lecture impossible"; });
+      } else zone.textContent = type === "local" ? "Non fournie (facultative)" : "Non fournie";
+      c.appendChild(zone);
+      grille.appendChild(c);
+    });
+    z.appendChild(grille);
+
+    z.appendChild(el("h3", "", "Contrôles de l'équipe"));
+    const cl = el("div", "vf-controles");
+    CONTROLES.forEach(([k, lib]) => {
+      const lab = el("label", "check");
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!(v.checklist && v.checklist[k]);
+      cb.addEventListener("change", () => { updateDoc(ref, { ["checklist." + k]: cb.checked }).catch(() => message("Action impossible. Réessaie.")); });
+      lab.append(cb, el("span", "", lib));
+      cl.appendChild(lab);
+    });
+    z.appendChild(cl);
+    const notes = document.createElement("textarea");
+    notes.rows = 3; notes.maxLength = 600; notes.placeholder = "Notes internes (visibles uniquement par l'équipe)"; notes.value = v.notesAdmin || "";
+    z.appendChild(notes);
+    z.appendChild(bouton("Enregistrer les notes", "sec mini", async () => { await updateDoc(ref, { notesAdmin: notes.value.trim().slice(0, 600) }); toastAdmin("Notes enregistrées."); }));
+
+    z.appendChild(el("h3", "", "Décision"));
+    const act = el("div", "btns vf-decision");
+    const ouvert = ["soumise", "en_examen", "complements"].indexOf(v.statut) >= 0;
+    if (v.statut === "soumise") act.appendChild(bouton("Prendre en charge", "sec", async () => {
+      await updateDoc(ref, { statut: "en_examen", priseEnCharge: (moi && moi.uid) || "", journal: journal("Prise en charge"), maj: serverTimestamp() });
+    }));
+    if (ouvert){
+      act.appendChild(bouton("Demander des compléments", "sec", async () => {
+        const manque = completudeVerif(v).manquants.join(", ");
+        const msg = ((await demander("Que doit compléter l'entreprise ? Ce message lui est envoyé par e-mail.", { titre: "Demander des compléments", ok: "Envoyer", champ: { placeholder: "Ex : photo du RCCM plus lisible", valeur: manque, max: 300 } })) || "").trim();
+        if (!msg) return;
+        await updateDoc(ref, { statut: "complements", complements: msg, journal: journal("Compléments demandés", msg), maj: serverTimestamp() });
+      }));
+      act.appendChild(bouton("Approuver", "", async () => {
+        const c = v.checklist || {};
+        if (!c.id_conforme || !(c.rccm_ok || c.ifu_ok)){ message("Contrôles manquants : coche au minimum la pièce d'identité et le RCCM ou l'IFU avant d'approuver."); return; }
+        if (!(await confirmer("Le badge « Entreprise vérifiée » s'affichera sur toutes ses publications et l'entreprise sera prévenue par e-mail.", { titre: "Approuver " + nomEntrepriseV(v), ok: "Approuver" }))) return;
+        await updateDoc(ref, { statut: "verifiee", decideLe: Date.now(), purgeApres: Date.now() + 30 * JOUR_MS, complements: "", motifRefus: "", priseEnCharge: (moi && moi.uid) || "", journal: journal("Dossier approuvé"), maj: serverTimestamp() });
+        await setDoc(doc(db, "entreprises", id), { verifiee: true, nom: nomEntrepriseV(v), secteur: v.secteur || (u.entreprise && u.entreprise.secteur) || "", depuis: serverTimestamp() }, { merge: true });
+        toastAdmin("Entreprise vérifiée : " + nomEntrepriseV(v));
+      }));
+      act.appendChild(bouton("Refuser", "sec", async () => {
+        const msg = ((await demander("Ce motif est communiqué à l'entreprise.", { titre: "Refuser le dossier", ok: "Refuser", danger: true, champ: { placeholder: "Motif du refus", valeur: "Documents non conformes ou illisibles", max: 200 } })) || "").trim();
+        if (!msg) return;
+        await updateDoc(ref, { statut: "refusee", motifRefus: msg, decideLe: Date.now(), purgeApres: Date.now() + 30 * JOUR_MS, journal: journal("Dossier refusé", msg), maj: serverTimestamp() });
+      }));
+    }
+    if (v.statut === "verifiee") act.appendChild(bouton("Retirer le badge", "sec", async () => {
+      const msg = ((await demander("Ce motif est communiqué à l'entreprise.", { titre: "Retirer le badge", ok: "Retirer", danger: true, champ: { placeholder: "Motif", valeur: "Informations devenues inexactes", max: 200 } })) || "").trim();
+      if (!msg) return;
+      await updateDoc(ref, { statut: "revoquee", motifRefus: msg, decideLe: Date.now(), purgeApres: Date.now() + 30 * JOUR_MS, journal: journal("Badge retiré", msg), maj: serverTimestamp() });
+      await setDoc(doc(db, "entreprises", id), { verifiee: false }, { merge: true });
+    }));
+    if (Object.keys(v.docs || {}).some(k => v.docs[k])) act.appendChild(bouton("Supprimer les pièces maintenant", "sec", async () => {
+      if (!(await confirmer("Les photos de documents seront effacées définitivement. Le dossier et la décision restent.", { titre: "Supprimer les pièces", ok: "Supprimer", danger: true }))) return;
+      for (const k of Object.keys(v.docs || {})) { if (v.docs[k]) { try { await deleteDoc(doc(db, "verifDocs", id + "_" + k)); } catch (e) { /* ignoré */ } } }
+      await updateDoc(ref, { piecesSupprimeesLe: Date.now(), purgeApres: null, journal: journal("Pièces supprimées") });
+      toastAdmin("Pièces supprimées.");
+    }));
+    z.appendChild(act);
+
+    z.appendChild(el("h3", "", "Historique"));
+    const hist = el("div", "vf-journal");
+    (v.journal || []).slice().reverse().forEach(j => { const l = el("div", "vf-journal-ligne"); l.append(el("small", "", dateHeure(j.t) + " · " + (j.qui === "admin" ? (j.par || "Équipe") : "Entreprise")), el("b", "", j.action + (j.note ? " : " + j.note : ""))); hist.appendChild(l); });
+    if (!(v.journal || []).length) hist.appendChild(el("div", "vide", "Aucun événement."));
+    z.appendChild(hist);
+  }
+
+
   // ---------- Prestations : statistiques, validation et litiges ----------
   function rendrePrestaAdm(){
     const z = $("t-presta");
@@ -1440,7 +1785,7 @@
     });
   }
 
-  function rendre(){ rendreApercu(); rendreUsers(); rendreInscriptions(); rendreCandidatures(); rendreMissions(); rendreValidation(); rendreSignalements(); rendreBannieres(); rendreRetours(); rendreAmbassadeurs(); rendrePush(); rendreRecrut(); rendrePrestaAdm(); }
+  function rendre(){ rendreApercu(); rendreUsers(); rendreInscriptions(); rendreCandidatures(); rendreMissions(); rendreValidation(); rendreSignalements(); rendreBannieres(); rendreRetours(); rendreAmbassadeurs(); rendrePush(); rendreRecrut(); rendrePrestaAdm(); rendreVerif(); }
 
   // ---------- Export CSV ----------
   function cellule(v){
@@ -1460,7 +1805,7 @@
   });
 
   // ---------- Données en direct ----------
-  function arreter(){ unsubs.forEach(f => f()); unsubs = []; users = []; missions = []; cands = []; signalements = []; bannieres = []; retours = []; ambassadeurs = []; annonceRemplie = false; entreprisesV = new Set(); recents = []; premierRecents = true; premierCands = true; pushTokens = []; pushEtat = null; offresAdm = []; postulAdm = []; prestaAdm = []; devisAdm = []; cmdAdm = []; avisAdm = []; }
+  function arreter(){ unsubs.forEach(f => f()); unsubs = []; users = []; missions = []; cands = []; signalements = []; bannieres = []; retours = []; ambassadeurs = []; annonceRemplie = false; entreprisesV = new Set(); recents = []; premierRecents = true; premierCands = true; pushTokens = []; pushEtat = null; offresAdm = []; postulAdm = []; prestaAdm = []; devisAdm = []; cmdAdm = []; avisAdm = []; verifs = []; verifSel = null; premierVerifs = true; }
   function demarrer(){
     const err = e => { console.error(e); message("Impossible de charger les données. Vérifie les règles Firestore."); };
     const lire = s => s.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1502,6 +1847,13 @@
     unsubs.push(onSnapshot(query(collection(db, "devis"), limit(500)), s => { devisAdm = lire(s); rendre(); }, err));
     unsubs.push(onSnapshot(query(collection(db, "commandes"), limit(500)), s => { cmdAdm = lire(s); rendre(); }, err));
     unsubs.push(onSnapshot(query(collection(db, "avisPrestations"), limit(500)), s => { avisAdm = lire(s); rendre(); }, err));
+    unsubs.push(onSnapshot(query(collection(db, "verifications"), limit(300)), s => {
+      const avant = new Map(verifs.map(v => [v.id, v.statut]));
+      verifs = lire(s);
+      if (!premierVerifs) verifs.forEach(v => { if (v.statut === "soumise" && avant.get(v.id) !== "soumise") toastAdmin("Nouveau dossier de vérification : " + (v.entrepriseNom || "entreprise"), "verif"); });
+      premierVerifs = false;
+      rendre();
+    }, err));
     unsubs.push(onSnapshot(doc(db, "config", "annonce"), s => {
       annonceAdmin = s.exists() ? s.data() : null;
       if (!annonceRemplie){ annonceRemplie = true; remplirAnnonce(); } else majApercuAnnonce();
@@ -1551,7 +1903,7 @@
 
   document.querySelectorAll(".onglet").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".onglet").forEach(x => x.classList.toggle("on", x === b));
-    ["apercu", "users", "inscriptions", "cands", "recrut", "presta", "missions", "validation", "signalements", "bannieres", "retours", "ambassadeurs", "push"].forEach(t => $("t-" + t).classList.toggle("cache", t !== b.dataset.t));
+    ["apercu", "users", "inscriptions", "cands", "recrut", "presta", "verif", "missions", "validation", "signalements", "bannieres", "retours", "ambassadeurs", "push"].forEach(t => $("t-" + t).classList.toggle("cache", t !== b.dataset.t));
   }));
   $("q-users").addEventListener("input", rendreUsers);
   $("q-cands").addEventListener("input", rendreCandidatures);
