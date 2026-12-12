@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b6b3a">
-<meta name="build" content="20261205-1931">
-<meta name="build-notes" content="Vérification des entreprises en dossier complet, badge sur les prestations et centre d'aide.">
+<meta name="build" content="20261211-0909">
+<meta name="build-notes" content="Installation de l'application plus directe, avec guide à flèche.">
 <link rel="manifest" href="manifest.json">
+<script>window.__bjInstall = null; window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); window.__bjInstall = e; });</script>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1388,6 +1389,36 @@
   .ps-verif{display:inline-flex;flex:none;width:16px;height:16px;color:#12995a}
   .ps-verif svg{width:100%;height:100%}
   .ps-verif-txt{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font-size:.74rem;font-weight:700;color:#12995a}
+
+  /* ===== Installation de l'application ===== */
+  .acces-installer{display:inline-flex;align-items:center;gap:8px;width:auto;margin:0;padding:11px 18px;border:1px dashed rgba(252,209,22,.7);border-radius:999px;background:rgba(252,209,22,.1);color:#fff0a0;font-size:.86rem;font-weight:700;box-shadow:none}
+  .acces-installer svg{width:18px;height:18px}
+  .ecran-acces.mode-inscription .acces-installer{display:none}
+  @media (min-width:900px){.acces-installer{display:none}}
+  .guide-install{position:fixed;top:0;right:0;bottom:0;left:0;z-index:700;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,18,9,.84);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .guide-install.pos-haut-droite{align-items:flex-start;padding-top:120px}
+  .guide-install.pos-bas-centre,.guide-install.pos-bas-droite{align-items:flex-end;padding-bottom:130px}
+  .gi-fleche{position:absolute;width:62px;height:82px;color:#fcd116;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55))}
+  .gi-fleche svg{display:block;width:100%;height:100%}
+  .pos-haut-droite .gi-fleche{top:calc(8px + env(safe-area-inset-top,0px));right:14px;-webkit-animation:gi-haut 1s ease-in-out infinite;animation:gi-haut 1s ease-in-out infinite}
+  .pos-bas-centre .gi-fleche{bottom:calc(8px + env(safe-area-inset-bottom,0px));left:50%;margin-left:-31px;-webkit-animation:gi-bas 1s ease-in-out infinite;animation:gi-bas 1s ease-in-out infinite}
+  .pos-bas-droite .gi-fleche{bottom:calc(8px + env(safe-area-inset-bottom,0px));right:14px;-webkit-animation:gi-bas 1s ease-in-out infinite;animation:gi-bas 1s ease-in-out infinite}
+  @-webkit-keyframes gi-haut{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-12px)}}
+  @keyframes gi-haut{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @-webkit-keyframes gi-bas{0%,100%{-webkit-transform:rotate(180deg) translateY(0)}50%{-webkit-transform:rotate(180deg) translateY(-12px)}}
+  @keyframes gi-bas{0%,100%{transform:rotate(180deg) translateY(0)}50%{transform:rotate(180deg) translateY(-12px)}}
+  .gi-carte{width:100%;max-width:380px;padding:22px 20px 20px;border-radius:24px;background:#fff;text-align:center;box-shadow:0 30px 70px -20px rgba(0,0,0,.7)}
+  .gi-logo{width:58px;height:58px;margin:0 auto 10px;border:1px solid rgba(242,194,48,.6);border-radius:16px;background:var(--logo-perle) center/cover no-repeat;box-shadow:0 12px 24px -12px rgba(8,69,42,.6)}
+  .gi-carte h3{margin:0 0 14px;font-size:1.1rem;line-height:1.3;color:var(--encre)}
+  .gi-etapes{display:grid;gap:10px;margin:0 0 16px;padding:0;list-style:none;text-align:left}
+  .gi-etapes li{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;background:#f2f8f4}
+  .gi-num{flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--vert);color:#fff;font-size:.8rem;font-weight:700}
+  .gi-txt{flex:1;font-size:.88rem;line-height:1.4;color:#33463b}
+  .gi-txt b{color:var(--encre)}
+  .gi-ico{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--vert);font-weight:700;box-shadow:0 4px 10px -6px rgba(8,69,42,.6)}
+  .gi-ico svg{width:20px;height:20px}
+  .gi-ok{width:100%;margin:0}
+  @media (prefers-reduced-motion: reduce){.gi-fleche{-webkit-animation:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -1536,6 +1567,7 @@
       <div class="acces-cta">
         <button id="acces-cta-connexion" class="acces-btn" type="button">Se connecter</button>
         <button id="acces-cta-inscription" class="acces-btn sec" type="button">Créer un compte gratuit</button>
+        <button id="acces-installer" class="acces-installer cache" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 8v6"/><path d="M9.5 11.8L12 14.3l2.5-2.5"/></svg>Installer l'application</button>
       </div>
     </div>
   </section>
@@ -4199,13 +4231,19 @@
     window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
   }
   const estInstallee = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-  const estIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  let installEvt = null;
+  const UA = navigator.userAgent || "";
+  const estIPad = /ipad/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const estIOS = /iphone|ipod/i.test(UA) || estIPad;
+  const estMobile = estIOS || /android|mobile/i.test(UA);
+  const dansAppli = /FBAN|FBAV|Instagram|Snapchat|MicroMessenger|TikTok|Line\/|; wv\)/i.test(UA);
+  const typeNavigateur = () => dansAppli ? "appli" : estIOS ? (/crios|fxios|edgios/i.test(UA) ? "ios-autre" : "ios-safari") : /samsungbrowser/i.test(UA) ? "samsung" : /firefox/i.test(UA) ? "firefox" : "chrome";
+  let installEvt = window.__bjInstall || null;
 
   function majInstall(){
     const cacher = estInstallee();
     $("aide-installer").classList.toggle("cache", cacher);
     $("lien-installer").classList.toggle("cache", cacher);
+    $("acces-installer").classList.toggle("cache", cacher || !estMobile);
     if (cacher) $("bandeau-install").classList.add("cache");
   }
 
@@ -4215,7 +4253,7 @@
     try { ferme = Number(localStorage.getItem("bj_install_ferme") || 0); } catch (e) { /* ignoré */ }
     if (Date.now() - ferme < 14 * 24 * 3600 * 1000) return;
     setTimeout(() => {
-      if ((installEvt || estIOS) && !estInstallee()) $("bandeau-install").classList.remove("cache");
+      if ((installEvt || estIOS || estMobile) && !estInstallee()) $("bandeau-install").classList.remove("cache");
     }, 8000);
   }
 
@@ -4227,12 +4265,43 @@
       $("bandeau-install").classList.add("cache");
       return;
     }
-    afficherMessage(estIOS
-      ? "Sur iPhone : touche le bouton Partager (le carré avec une flèche), puis « Sur l'écran d'accueil »."
-      : "Ouvre le menu ⋮ de ton navigateur, puis touche « Installer l'application » ou « Ajouter à l'écran d'accueil ».", "info");
+    afficherGuideInstall();
   }
 
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; programmerBandeauInstall(); });
+  // Guide visuel avec flèche : le navigateur n'autorise pas l'installation directe, on montre exactement où toucher
+  const IC_MENU = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg>';
+  const IC_PARTAGE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+  const IC_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>';
+  const GUIDES = {
+    chrome: { pos: "haut-droite", titre: "Installe Bohicon Jobs en 3 gestes", etapes: [[IC_MENU, "Touche le menu <b>⋮</b> en haut à droite"], [IC_PLUS, "Choisis <b>« Installer l'application »</b> (ou « Ajouter à l'écran d'accueil »)"], ["✓", "Confirme avec <b>« Installer »</b>"]] },
+    samsung: { pos: "bas-droite", titre: "Installe Bohicon Jobs en 3 gestes", etapes: [[IC_MENU, "Touche le menu <b>☰</b> en bas à droite"], [IC_PLUS, "Choisis <b>« Ajouter la page à »</b>"], ["✓", "Touche <b>« Écran d'accueil »</b> puis <b>« Ajouter »</b>"]] },
+    firefox: { pos: "haut-droite", titre: "Installe Bohicon Jobs en 3 gestes", etapes: [[IC_MENU, "Touche le menu <b>⋮</b> en haut à droite"], [IC_PLUS, "Choisis <b>« Installer »</b>"], ["✓", "Confirme avec <b>« Ajouter »</b>"]] },
+    "ios-safari": { pos: "bas-centre", titre: "Installe Bohicon Jobs en 3 gestes", etapes: [[IC_PARTAGE, "Touche le bouton <b>Partager</b> en bas de l'écran"], [IC_PLUS, "Fais défiler puis touche <b>« Sur l'écran d'accueil »</b>"], ["✓", "Touche <b>« Ajouter »</b> en haut à droite"]] },
+    "ios-autre": { pos: "haut-droite", titre: "Installe Bohicon Jobs en 3 gestes", etapes: [[IC_PARTAGE, "Touche le bouton <b>Partager</b> en haut à droite"], [IC_PLUS, "Choisis <b>« Sur l'écran d'accueil »</b>"], ["✓", "Touche <b>« Ajouter »</b>"]] },
+    appli: { pos: "haut-droite", titre: "Ouvre Bohicon Jobs dans ton navigateur", etapes: [[IC_MENU, "Touche le menu <b>⋮</b> (ou <b>⋯</b>) en haut à droite"], [IC_PLUS, "Choisis <b>« Ouvrir dans le navigateur »</b> ou « Ouvrir dans Chrome »"], ["✓", "Puis touche à nouveau <b>« Installer l'application »</b>"]] }
+  };
+  const SVG_FLECHE = '<svg viewBox="0 0 64 84" aria-hidden="true"><path d="M32 4 L58 34 H40 V80 H24 V34 H6 Z" fill="currentColor" stroke="#041a0f" stroke-width="3" stroke-linejoin="round"/></svg>';
+  function fermerGuideInstall(){ const g = document.getElementById("guide-install"); if (g) g.remove(); }
+  function afficherGuideInstall(){
+    fermerGuideInstall();
+    const type = typeNavigateur();
+    const g = GUIDES[type] || GUIDES.chrome;
+    const pos = (type === "ios-safari" && estIPad) ? "haut-droite" : g.pos;
+    const f = document.createElement("div");
+    f.id = "guide-install";
+    f.className = "guide-install pos-" + pos;
+    f.setAttribute("role", "dialog");
+    f.setAttribute("aria-modal", "true");
+    f.setAttribute("aria-label", "Comment installer l'application");
+    f.innerHTML = '<div class="gi-fleche" aria-hidden="true">' + SVG_FLECHE + '</div>'
+      + '<div class="gi-carte"><div class="gi-logo" aria-hidden="true"></div><h3>' + g.titre + '</h3><ol class="gi-etapes">'
+      + g.etapes.map((e, i) => '<li><span class="gi-num">' + (i + 1) + '</span><span class="gi-txt">' + e[1] + '</span><span class="gi-ico">' + e[0] + '</span></li>').join("")
+      + '</ol><button type="button" class="gi-ok">J\'ai compris</button></div>';
+    f.addEventListener("click", e => { if (e.target === f || e.target.closest(".gi-ok")) fermerGuideInstall(); });
+    document.body.appendChild(f);
+  }
+
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; majInstall(); programmerBandeauInstall(); });
   window.addEventListener("appinstalled", () => {
     installEvt = null;
     majInstall();
@@ -4241,6 +4310,7 @@
   $("aide-installer").addEventListener("click", installerApplication);
   $("lien-installer").addEventListener("click", e => { e.preventDefault(); installerApplication(); });
   $("btn-install-bandeau").addEventListener("click", installerApplication);
+  $("acces-installer").addEventListener("click", installerApplication);
   $("btn-install-fermer").addEventListener("click", () => {
     $("bandeau-install").classList.add("cache");
     try { localStorage.setItem("bj_install_ferme", String(Date.now())); } catch (e) { /* ignoré */ }
