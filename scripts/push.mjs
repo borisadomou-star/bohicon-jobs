@@ -25,12 +25,21 @@ let envoyes = 0;
 const MOT_DE_PASSE = String(process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, "");
 const SMTP_HOTE = String(process.env.SMTP_HOST || "").trim();
 const SMTP_PORT = Number(process.env.SMTP_PORT || 465);
+const TLS_PERMISSIF = ["1", "true", "oui"].indexOf(String(process.env.SMTP_TLS_PERMISSIF || "").toLowerCase()) >= 0;
 const transport = SMTP_HOTE && process.env.SMTP_USER && process.env.SMTP_PASS
-  ? nodemailer.createTransport({ host: SMTP_HOTE, port: SMTP_PORT, secure: SMTP_PORT === 465, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } })
+  ? nodemailer.createTransport({ host: SMTP_HOTE, port: SMTP_PORT, secure: SMTP_PORT === 465, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }, ...(TLS_PERMISSIF ? { tls: { rejectUnauthorized: false } } : {}) })
   : (process.env.GMAIL_USER && MOT_DE_PASSE
     ? nodemailer.createTransport({ service: "gmail", auth: { user: process.env.GMAIL_USER, pass: MOT_DE_PASSE } })
     : null);
 const EXPEDITEUR = process.env.MAIL_FROM || (SMTP_HOTE ? process.env.SMTP_USER : process.env.GMAIL_USER);
+// Diagnostic visible dans le journal de GitHub Actions : quel serveur envoie, et sous quelle adresse
+if (transport){
+  const viaSmtp = !!(SMTP_HOTE && process.env.SMTP_USER && process.env.SMTP_PASS);
+  console.log("E-mails : " + (viaSmtp ? "serveur " + SMTP_HOTE + " (port " + SMTP_PORT + ")" : "Gmail") + " ; adresse d'expédition : " + EXPEDITEUR);
+  if (!viaSmtp) console.log("E-mails : les secrets SMTP_HOST, SMTP_USER et SMTP_PASS sont absents : l'adresse Gmail s'affiche comme expéditeur. Ajoute-les pour envoyer depuis contact@bohiconjobs.online.");
+  try { await transport.verify(); console.log("E-mails : connexion au serveur réussie."); }
+  catch (e){ console.error("E-mails : connexion au serveur impossible : " + e.message + (viaSmtp ? " (vérifie SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS ; en cas d'erreur de certificat, ajoute le secret SMTP_TLS_PERMISSIF avec la valeur 1)" : "")); }
+} else console.log("E-mails : désactivés (aucun serveur configuré).");
 const AUJOURDHUI = new Date().toISOString().slice(0, 10);
 const jourCourriels = etat.exists && etat.data().jourMails === AUJOURDHUI ? Number(etat.data().mailsJour || 0) : 0;
 const PLAFOND_RUN = 80;      // e-mails maximum par passage
